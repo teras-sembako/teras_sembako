@@ -1,0 +1,18 @@
+[
+  {
+    "id": "9a2992e2-26c3-4918-8ddf-c30cae5d134c",
+    "customerId": "025d29f2-f197-40a0-8494-17b539f1be39",
+    "name": "nonong",
+    "rating": 5,
+    "message": "mantab",
+    "createdAt": "2026-12-09T03:39:24.278Z"
+  },
+  {
+    "id": "84f6feaa-b116-4251-aaf3-d56c2033967b",
+    "customerId": "55af2eec-0249-420a-8100-f790c8f79471",
+    "name": "rizal fahmi",
+    "rating": 5,
+    "message": "mantab",
+    "createdAt": "2026-12-08T03:18:09.733Z"
+  }
+]

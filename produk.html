@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk | Teras Sembako</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="catalog-page">
+<div class="topbar">
+  <div>📍 Kp. Gg. Cipanjang Desa, RT.004/RW.002, Soreang, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat 40911</div>
+  <div class="topbar-contact">
+    <span class="topbar-clock-icon" aria-hidden="true">◷</span>
+    <time class="topbar-clock" id="liveClock" aria-label="Hari, tanggal, dan waktu saat ini, zona WIB">Memuat waktu...</time>
+    <span class="topbar-timezone">WIB</span>
+    <span class="topbar-contact-detail">☎ <a href="https://wa.me/6281563991640" target="_blank" rel="noopener noreferrer">0815-6399-1640</a></span>
+  </div>
+</div>
+
+<header class="header">
+  <a class="logo" href="index.html#home" aria-label="Teras Sembako - Beranda">
+    <img class="logo-mark" src="STEMPEL TERAS SEMBAKO.png" alt="">
+    <div><strong>TERAS</strong><b>SEMBAKO</b></div>
+  </a>
+  <button class="mobile-btn" id="mobileMenuButton" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primaryNav">☰</button>
+  <nav id="primaryNav" aria-label="Navigasi utama">
+    <a href="index.html#home">⌂ &nbsp;Beranda</a>
+    <a class="active" href="produk.html" aria-current="page">Produk⌄</a>
+    <a href="index.html#promo">✿ &nbsp;Promo</a>
+    <a href="index.html#artikel">▣ &nbsp;Artikel</a>
+    <a href="index.html#tentang">Tentang Kami</a>
+    <a href="contact.html">Kontak</a>
+  </nav>
+  <div class="actions">
+    <button class="cart" id="catalogCartButton" type="button" aria-label="Lihat keranjang">
+      <svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+      <span id="catalogCartCount">0</span>
+    </button>
+    <button class="customer-orders-button" id="catalogOrdersButton" type="button" aria-label="Buka Pesanan Saya">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>Pesanan Saya</span>
+    </button>
+    <button class="login" id="catalogAccountButton" type="button">👤 Masuk</button>
+  </div>
+</header>
+
+<dialog class="auth-dialog" id="catalogAuthDialog" aria-labelledby="catalogAuthTitle">
+  <div class="auth-dialog-header">
+    <div>
+      <h2 id="catalogAuthTitle">Daftar Akun</h2>
+      <p id="catalogAuthSubtitle">Masuk atau daftar untuk memesan produk.</p>
+    </div>
+    <button class="auth-dialog-close" id="catalogAuthClose" type="button" aria-label="Tutup form akun">×</button>
+  </div>
+  <div class="auth-dialog-body">
+    <p class="auth-notice" id="catalogAuthNotice" role="status" aria-live="polite" hidden></p>
+    <section class="auth-panel" id="catalogRegisterPanel">
+      <form class="auth-form" id="catalogRegisterForm">
+        <label for="catalogRegisterName">Nama lengkap
+          <input id="catalogRegisterName" name="fullName" type="text" autocomplete="name" maxlength="100" required>
+        </label>
+        <label for="catalogRegisterEmail">Email
+          <input id="catalogRegisterEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nama@email.com">
+        </label>
+        <label for="catalogRegisterPhone">No HP
+          <input id="catalogRegisterPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Contoh: 0815xxxxxxx">
+        </label>
+        <p class="auth-form-hint">Isi minimal salah satu: email atau nomor HP.</p>
+        <label for="catalogRegisterPassword">Password
+          <input id="catalogRegisterPassword" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{6,128}" title="Password minimal 6 karakter dan harus memuat huruf besar, huruf kecil, serta angka." aria-describedby="catalogRegisterPasswordHint" required>
+        </label>
+        <p class="auth-form-hint" id="catalogRegisterPasswordHint">Minimal 6 karakter, wajib berisi huruf besar, huruf kecil, dan angka.</p>
+        <label for="catalogRegisterConfirmPassword">Ulangi password
+          <input id="catalogRegisterConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" maxlength="128" aria-describedby="catalogRegisterConfirmPasswordHint" required>
+        </label>
+        <p class="auth-form-hint" id="catalogRegisterConfirmPasswordHint">Masukkan password yang sama.</p>
+        <button class="auth-submit" type="submit">Daftar</button>
+      </form>
+      <p class="auth-switch">Sudah memiliki akun? <button id="catalogShowLogin" type="button">Login di sini</button></p>
+    </section>
+    <section class="auth-panel" id="catalogLoginPanel" hidden>
+      <form class="auth-form" id="catalogLoginForm">
+        <label for="catalogLoginIdentifier">Username, email, atau No HP
+          <input id="catalogLoginIdentifier" name="identifier" type="text" autocomplete="username" maxlength="254" required>
+        </label>
+        <label for="catalogLoginPassword">Password
+          <input id="catalogLoginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        </label>
+        <button class="auth-submit" type="submit">Login</button>
+      </form>
+      <p class="auth-switch">Belum memiliki akun? <button id="catalogShowRegister" type="button">Daftar sekarang</button></p>
+    </section>
+    <section class="auth-panel" id="catalogAccountPanel" hidden>
+      <p class="auth-account-message">Anda masuk sebagai <strong id="catalogCustomerName"></strong>.</p>
+      <button class="auth-submit" id="catalogLogoutButton" type="button">Keluar</button>
+    </section>
+  </div>
+</dialog>
+
+<main class="catalog-main">
+  <section class="catalog-intro" aria-labelledby="catalogTitle">
+    <span>KATEGORI PRODUK</span>
+    <h1 id="catalogTitle">Produk Teras Sembako</h1>
+    <p>Temukan kebutuhan pokok pilihan untuk keluarga, dikelompokkan agar mudah dicari.</p>
+  </section>
+
+  <nav class="catalog-category-nav" aria-label="Pilih kategori produk">
+    <a href="#semua-produk" data-category="all">Semua Produk</a>
+    <a href="#beras">Beras</a>
+    <a href="#minyak-goreng">Minyak Goreng</a>
+    <a href="#telur">Telur</a>
+    <a href="#gula-pasir">Gula Pasir</a>
+    <a href="#terigu">Terigu</a>
+  </nav>
+
+  <div class="catalog-groups" id="semua-produk">
+    <section class="product-category" id="beras" aria-labelledby="berasTitle">
+      <div class="product-category-heading"><h2 id="berasTitle">Beras</h2><span>1 produk</span></div>
+      <article class="catalog-product" data-product-index="0">
+        <img src="https://img.magnific.com/foto-premium/setumpuk-karung-goni-berisi-beras_758367-156430.jpg?w=360" alt="Beras">
+        <div class="catalog-product-info">
+          <h3>Beras</h3>
+          <p class="catalog-product-unit">Satuan: 1 Kg</p>
+          <strong class="catalog-product-price">Rp 17.000</strong>
+        </div>
+        <div class="catalog-purchase-controls">
+          <div class="catalog-purchase-toolbar">
+            <div class="catalog-quantity-control">
+              <label class="catalog-quantity-label" for="catalogQuantity0">Kuantitas</label>
+              <span class="quantity-stepper">
+                <button type="button" class="quantity-step-button" data-quantity-step="-1" aria-label="Kurangi kuantitas Beras">−</button>
+                <input id="catalogQuantity0" data-product-quantity type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required>
+                <button type="button" class="quantity-step-button" data-quantity-step="1" aria-label="Tambah kuantitas Beras">+</button>
+              </span>
+            </div>
+            <span class="availability-status">TERSEDIA</span>
+          </div>
+          <div class="catalog-product-actions">
+            <button class="catalog-add-button" type="button" data-product-index="0">Masukkan Keranjang</button>
+            <button class="catalog-buy-now-button" type="button" data-product-index="0">Beli Sekarang</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="product-category" id="minyak-goreng" aria-labelledby="oilTitle">
+      <div class="product-category-heading"><h2 id="oilTitle">Minyak Goreng</h2><span>1 produk</span></div>
+      <article class="catalog-product" data-product-index="1">
+        <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/100/MTA-185007761/kunci_mas_full02_ed73875b.webp" alt="Minyak goreng">
+        <div class="catalog-product-info">
+          <h3>Minyak Goreng</h3>
+          <p class="catalog-product-unit">Satuan: 2 Liter</p>
+          <strong class="catalog-product-price">Rp 43.000</strong>
+        </div>
+        <div class="catalog-purchase-controls">
+          <div class="catalog-purchase-toolbar">
+            <div class="catalog-quantity-control">
+              <label class="catalog-quantity-label" for="catalogQuantity1">Kuantitas</label>
+              <span class="quantity-stepper">
+                <button type="button" class="quantity-step-button" data-quantity-step="-1" aria-label="Kurangi kuantitas Minyak Goreng">−</button>
+                <input id="catalogQuantity1" data-product-quantity type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required>
+                <button type="button" class="quantity-step-button" data-quantity-step="1" aria-label="Tambah kuantitas Minyak Goreng">+</button>
+              </span>
+            </div>
+            <span class="availability-status">TERSEDIA</span>
+          </div>
+          <div class="catalog-product-actions">
+            <button class="catalog-add-button" type="button" data-product-index="1">Masukkan Keranjang</button>
+            <button class="catalog-buy-now-button" type="button" data-product-index="1">Beli Sekarang</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="product-category" id="telur" aria-labelledby="eggTitle">
+      <div class="product-category-heading"><h2 id="eggTitle">Telur</h2><span>1 produk</span></div>
+      <article class="catalog-product" data-product-index="2">
+        <img src="https://cms.disway.id/uploads/90be99c2232658af6b57960af250817b.png" alt="Telur ayam">
+        <div class="catalog-product-info">
+          <h3>Telur Ayam</h3>
+          <p class="catalog-product-unit">Satuan: 1 Kg</p>
+          <strong class="catalog-product-price">Rp 25.000</strong>
+        </div>
+        <div class="catalog-purchase-controls">
+          <div class="catalog-purchase-toolbar">
+            <div class="catalog-quantity-control">
+              <label class="catalog-quantity-label" for="catalogQuantity2">Kuantitas</label>
+              <span class="quantity-stepper">
+                <button type="button" class="quantity-step-button" data-quantity-step="-1" aria-label="Kurangi kuantitas Telur Ayam">−</button>
+                <input id="catalogQuantity2" data-product-quantity type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required>
+                <button type="button" class="quantity-step-button" data-quantity-step="1" aria-label="Tambah kuantitas Telur Ayam">+</button>
+              </span>
+            </div>
+            <span class="availability-status">TERSEDIA</span>
+          </div>
+          <div class="catalog-product-actions">
+            <button class="catalog-add-button" type="button" data-product-index="2">Masukkan Keranjang</button>
+            <button class="catalog-buy-now-button" type="button" data-product-index="2">Beli Sekarang</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="product-category" id="gula-pasir" aria-labelledby="sugarTitle">
+      <div class="product-category-heading"><h2 id="sugarTitle">Gula Pasir</h2><span>1 produk</span></div>
+      <article class="catalog-product" data-product-index="3">
+        <img src="https://img.lazcdn.com/g/p/0d75b1a2a75c726b23da603dcd2c8194.jpg_720x720q80.jpg" alt="Gula pasir">
+        <div class="catalog-product-info">
+          <h3>Gula Pasir</h3>
+          <p class="catalog-product-unit">Satuan: 1 Kg</p>
+          <strong class="catalog-product-price">Rp 19.000</strong>
+        </div>
+        <div class="catalog-purchase-controls">
+          <div class="catalog-purchase-toolbar">
+            <div class="catalog-quantity-control">
+              <label class="catalog-quantity-label" for="catalogQuantity3">Kuantitas</label>
+              <span class="quantity-stepper">
+                <button type="button" class="quantity-step-button" data-quantity-step="-1" aria-label="Kurangi kuantitas Gula Pasir">−</button>
+                <input id="catalogQuantity3" data-product-quantity type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required>
+                <button type="button" class="quantity-step-button" data-quantity-step="1" aria-label="Tambah kuantitas Gula Pasir">+</button>
+              </span>
+            </div>
+            <span class="availability-status">TERSEDIA</span>
+          </div>
+          <div class="catalog-product-actions">
+            <button class="catalog-add-button" type="button" data-product-index="3">Masukkan Keranjang</button>
+            <button class="catalog-buy-now-button" type="button" data-product-index="3">Beli Sekarang</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="product-category" id="terigu" aria-labelledby="flourTitle">
+      <div class="product-category-heading"><h2 id="flourTitle">Terigu</h2><span>1 produk</span></div>
+      <article class="catalog-product" data-product-index="4">
+        <img src="https://img.lazcdn.com/g/ff/kf/S51f36cb150354896b775f0a268b65196B.jpg_960x960q80.jpg_.webp" alt="Tepung terigu">
+        <div class="catalog-product-info">
+          <h3>Terigu</h3>
+          <p class="catalog-product-unit">Satuan: 1 Kg</p>
+          <strong class="catalog-product-price">Rp 9.000</strong>
+        </div>
+        <div class="catalog-purchase-controls">
+          <div class="catalog-purchase-toolbar">
+            <div class="catalog-quantity-control">
+              <label class="catalog-quantity-label" for="catalogQuantity4">Kuantitas</label>
+              <span class="quantity-stepper">
+                <button type="button" class="quantity-step-button" data-quantity-step="-1" aria-label="Kurangi kuantitas Terigu">−</button>
+                <input id="catalogQuantity4" data-product-quantity type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required>
+                <button type="button" class="quantity-step-button" data-quantity-step="1" aria-label="Tambah kuantitas Terigu">+</button>
+              </span>
+            </div>
+            <span class="availability-status">TERSEDIA</span>
+          </div>
+          <div class="catalog-product-actions">
+            <button class="catalog-add-button" type="button" data-product-index="4">Masukkan Keranjang</button>
+            <button class="catalog-buy-now-button" type="button" data-product-index="4">Beli Sekarang</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <section class="catalog-cart" id="catalogCartPanel" aria-labelledby="catalogCartTitle">
+    <div class="catalog-cart-heading">
+      <div>
+        <span>RINGKASAN PESANAN</span>
+        <h2 id="catalogCartTitle">Keranjang Belanja</h2>
+      </div>
+      <strong id="catalogCartProductCount">0 produk</strong>
+    </div>
+    <p class="catalog-cart-status" id="catalogCartStatus" role="status" aria-live="polite">Masuk ke akun pelanggan untuk menambahkan produk ke keranjang.</p>
+    <p class="catalog-cart-empty" id="catalogCartEmpty">Keranjang Anda masih kosong.</p>
+    <div class="catalog-cart-items" id="catalogCartItems"></div>
+    <div class="catalog-cart-total">
+      <span>Total sementara</span>
+      <strong id="catalogCartTotal">Rp 0</strong>
+    </div>
+    <button class="catalog-checkout-button" id="catalogCheckoutButton" type="button" disabled>Lanjutkan ke Checkout</button>
+    <p class="catalog-order-note">Form checkout menampilkan barang pilihan, data pelanggan, metode pengiriman, dan konfirmasi pembayaran.</p>
+  </section>
+</main>
+
+<footer id="tentang">
+  <div class="footer-grid">
+    <div class="footer-logo"><a class="logo dark" href="index.html#home" aria-label="Teras Sembako - Beranda"><img class="footer-logo-mark" src="STEMPEL TERAS SEMBAKO.png" alt=""><span><strong>TERAS</strong><b>SEMBAKO</b></span></a><h3>Belanja Hemat,<br>Keluarga Sehat!</h3></div>
+    <div><h4>Menu</h4><a href="index.html#home">• Beranda</a><a href="produk.html">• Produk</a><a href="index.html#promo">• Promo</a><a href="index.html#artikel">• Artikel</a><a href="index.html#tentang">• Tentang Kami</a><a href="contact.html">• Kontak</a></div>
+    <div><h4>Kategori</h4><a href="#beras">♙ Beras</a><a href="#minyak-goreng">♙ Minyak Goreng</a><a href="#telur">♙ Telur</a><a href="#gula-pasir">♙ Gula Pasir</a><a href="#terigu">♙ Terigu</a></div>
+    <div><h4>Kontak Kami</h4><p>☎ <a href="https://wa.me/6281563991640" target="_blank" rel="noopener noreferrer">0815-6399-1640</a></p><p>✉ terassembako030@gmail.com</p></div>
+    <div><h4>Berlangganan Info Terbaru</h4><div class="subscribe"><input placeholder="Masukkan email Anda"><button>Langganan</button></div><p>Dapatkan promo dan update produk terbaru langsung ke email Anda.</p></div>
+  </div>
+  <div class="copyright">© 2024 Teras Sembako. All Rights Reserved. <span>Desain &amp; Pengembangan oleh AI</span></div>
+</footer>
+
+<script>
+const mobileMenuButton=document.getElementById('mobileMenuButton');
+const primaryNav=document.getElementById('primaryNav');
+const catalogAuthDialog=document.getElementById('catalogAuthDialog');
+const catalogAuthTitle=document.getElementById('catalogAuthTitle');
+const catalogAuthSubtitle=document.getElementById('catalogAuthSubtitle');
+const catalogAuthNotice=document.getElementById('catalogAuthNotice');
+const catalogRegisterPanel=document.getElementById('catalogRegisterPanel');
+const catalogLoginPanel=document.getElementById('catalogLoginPanel');
+const catalogAccountPanel=document.getElementById('catalogAccountPanel');
+const catalogRegisterForm=document.getElementById('catalogRegisterForm');
+const catalogLoginForm=document.getElementById('catalogLoginForm');
+const catalogRegisterPasswordInput=document.getElementById('catalogRegisterPassword');
+const catalogRegisterConfirmPasswordInput=document.getElementById('catalogRegisterConfirmPassword');
+const catalogCart=new Map();
+let catalogCategorySections=[...document.querySelectorAll('.product-category')];
+let catalogCategoryLinks=[...document.querySelectorAll('.catalog-category-nav a')];
+const catalogProducts=[
+ {name:'Beras',category:'Beras',unit:'1 Kg',price:17000,img:'https://img.magnific.com/foto-premium/setumpuk-karung-goni-berisi-beras_758367-156430.jpg?w=360'},
+ {name:'Minyak Goreng',category:'Minyak Goreng',unit:'2 Liter',price:43000,img:'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/100/MTA-185007761/kunci_mas_full02_ed73875b.webp'},
+ {name:'Telur Ayam',category:'Telur',unit:'1 Kg',price:25000,img:'https://cms.disway.id/uploads/90be99c2232658af6b57960af250817b.png'},
+ {name:'Gula Pasir',category:'Gula Pasir',unit:'1 Kg',price:19000,img:'https://img.lazcdn.com/g/p/0d75b1a2a75c726b23da603dcd2c8194.jpg_720x720q80.jpg'},
+ {name:'Terigu',category:'Terigu',unit:'1 Kg',price:9000,img:'https://img.lazcdn.com/g/ff/kf/S51f36cb150354896b775f0a268b65196B.jpg_960x960q80.jpg_.webp'}
+];
+const catalogCartIconMarkup='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>';
+let catalogCustomer=null;
+let catalogCustomerAuthenticated=false;
+let catalogSessionReady=false;
+let catalogSessionError='';
+let pendingCatalogCheckout=false;
+let pendingCatalogBuyNow=null;
+
+function filterCatalogCategory(categoryId=window.location.hash.slice(1)){
+ const selectedCategory=catalogCategorySections.find(section=>section.id===categoryId);
+ catalogCategorySections.forEach(section=>{
+  section.hidden=Boolean(selectedCategory)&&section!==selectedCategory;
+ });
+ catalogCategoryLinks.forEach(link=>{
+  const active=selectedCategory?link.hash===`#${selectedCategory.id}`:link.dataset.category==='all';
+  if(active)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+}
+
+const formatCatalogRupiah=amount=>`Rp ${new Intl.NumberFormat('id-ID').format(amount)}`;
+
+function renderCatalogProducts(items){
+ catalogProducts.splice(0,catalogProducts.length,...items);
+ const nav=document.querySelector('.catalog-category-nav');
+ const groups=document.getElementById('semua-produk');
+ nav.replaceChildren();
+ groups.replaceChildren();
+ const allLink=document.createElement('a');
+ allLink.href='#semua-produk';
+ allLink.dataset.category='all';
+ allLink.textContent='Semua Produk';
+ nav.appendChild(allLink);
+ const categories=new Map();
+ const usedCategoryIds=new Set(['semua-produk']);
+ catalogProducts.forEach((product,index)=>{
+  const category=product.category||'Lainnya';
+  if(!categories.has(category))categories.set(category,[]);
+  categories.get(category).push({product,index});
+ });
+ categories.forEach((entries,category)=>{
+  const baseId=category.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'lainnya';
+  let categoryId=baseId,suffix=2;
+  while(usedCategoryIds.has(categoryId))categoryId=`${baseId}-${suffix++}`;
+  usedCategoryIds.add(categoryId);
+  const link=document.createElement('a');
+  link.href=`#${categoryId}`;
+  link.textContent=category;
+  nav.appendChild(link);
+  const section=document.createElement('section');
+  section.className='product-category';
+  section.id=categoryId;
+  section.setAttribute('aria-labelledby',`${categoryId}Title`);
+  const heading=document.createElement('div');
+  heading.className='product-category-heading';
+  const title=document.createElement('h2');
+  title.id=`${categoryId}Title`;
+  title.textContent=category;
+  const count=document.createElement('span');
+  count.textContent=`${entries.length} produk`;
+  heading.append(title,count);
+  section.appendChild(heading);
+  entries.forEach(({product,index})=>{
+   const article=document.createElement('article');
+   article.className='catalog-product';
+   article.dataset.productIndex=index;
+   const image=document.createElement('img');
+   image.src=product.img;
+   image.alt=product.name;
+   image.loading='lazy';
+   const info=document.createElement('div');
+   info.className='catalog-product-info';
+   const name=document.createElement('h3');
+   name.textContent=product.name;
+   const unit=document.createElement('p');
+   unit.className='catalog-product-unit';
+   unit.textContent=`Satuan: ${product.unit}`;
+   const price=document.createElement('strong');
+   price.className='catalog-product-price';
+   price.textContent=formatCatalogRupiah(product.price);
+   info.append(name,unit,price);
+   const controls=document.createElement('div');
+   controls.className='catalog-purchase-controls';
+   const toolbar=document.createElement('div');
+   toolbar.className='catalog-purchase-toolbar';
+   const quantityControl=document.createElement('div');
+   quantityControl.className='catalog-quantity-control';
+   const label=document.createElement('label');
+   label.className='catalog-quantity-label';
+   label.htmlFor=`catalogQuantity${index}`;
+   label.textContent='Kuantitas';
+   const stepper=document.createElement('span');
+   stepper.className='quantity-stepper';
+   const decrease=document.createElement('button');
+   decrease.type='button';
+   decrease.className='quantity-step-button';
+   decrease.dataset.quantityStep='-1';
+   decrease.setAttribute('aria-label',`Kurangi kuantitas ${product.name}`);
+   decrease.textContent='−';
+   const quantity=document.createElement('input');
+   quantity.id=`catalogQuantity${index}`;
+   quantity.dataset.productQuantity='';
+   quantity.type='number';
+   quantity.min='1';
+   const stock=Number.isSafeInteger(product.stock)&&product.stock>=0?product.stock:0;
+   const available=stock>0;
+   quantity.max=available?String(stock):'1';
+   quantity.step='1';
+   quantity.value=available?'1':'0';
+   quantity.inputMode='numeric';
+   quantity.required=available;
+   quantity.disabled=!available;
+   const increase=document.createElement('button');
+   increase.type='button';
+   increase.className='quantity-step-button';
+   increase.dataset.quantityStep='1';
+   increase.setAttribute('aria-label',`Tambah kuantitas ${product.name}`);
+   increase.textContent='+';
+   stepper.append(decrease,quantity,increase);
+   quantityControl.append(label,stepper);
+   const availability=document.createElement('span');
+   availability.className='availability-status';
+   availability.textContent=available?`TERSEDIA · ${stock} PCS`:'STOK HABIS';
+   toolbar.append(quantityControl,availability);
+   const actions=document.createElement('div');
+   actions.className='catalog-product-actions';
+   const add=document.createElement('button');
+   add.className='catalog-add-button';
+   add.type='button';
+   add.dataset.productIndex=index;
+   add.disabled=!available;
+   add.textContent='Masukkan Keranjang';
+   const buy=document.createElement('button');
+   buy.className='catalog-buy-now-button';
+   buy.type='button';
+   buy.dataset.productIndex=index;
+   buy.disabled=!available;
+   buy.textContent='Beli Sekarang';
+   actions.append(add,buy);
+   controls.append(toolbar,actions);
+   article.append(image,info,controls);
+   section.appendChild(article);
+  });
+  groups.appendChild(section);
+ });
+ if(catalogProducts.length===0){
+  const empty=document.createElement('p');
+  empty.className='catalog-empty-state';
+  empty.textContent='Belum ada produk di katalog.';
+  groups.appendChild(empty);
+ }
+ catalogCategorySections=[...groups.querySelectorAll('.product-category')];
+ catalogCategoryLinks=[...nav.querySelectorAll('a')];
+ updateCatalogAccountState();
+ filterCatalogCategory();
+}
+
+function setCatalogAuthPanel(panel,title,subtitle){
+ [catalogRegisterPanel,catalogLoginPanel,catalogAccountPanel].forEach(section=>{section.hidden=section!==panel;});
+ catalogAuthTitle.textContent=title;
+ catalogAuthSubtitle.textContent=subtitle;
+}
+
+function showCatalogAuthNotice(message,state=''){
+ catalogAuthNotice.textContent=message;
+ catalogAuthNotice.dataset.state=state;
+ catalogAuthNotice.hidden=!message;
+}
+
+function validateCatalogRegisterPasswordConfirmation(){
+ catalogRegisterConfirmPasswordInput.setCustomValidity(
+  catalogRegisterConfirmPasswordInput.value&&catalogRegisterConfirmPasswordInput.value!==catalogRegisterPasswordInput.value
+   ?'Password dan ulangi password harus sama.'
+   :''
+ );
+}
+
+catalogRegisterPasswordInput.addEventListener('input',validateCatalogRegisterPasswordConfirmation);
+catalogRegisterConfirmPasswordInput.addEventListener('input',validateCatalogRegisterPasswordConfirmation);
+
+function updateCatalogAccountState(){
+ const accountButton=document.getElementById('catalogAccountButton');
+ const cartStatus=document.getElementById('catalogCartStatus');
+ if(catalogCustomerAuthenticated&&catalogCustomer){
+  const name=catalogCustomer.fullName||'Pelanggan';
+  accountButton.textContent=`👤 ${name}`;
+  accountButton.title=name;
+  accountButton.setAttribute('aria-label',`Akun pelanggan ${name}`);
+  cartStatus.textContent=`Anda masuk sebagai ${name}. Produk siap ditambahkan ke keranjang.`;
+ }else{
+  accountButton.textContent='👤 Masuk';
+  accountButton.title='';
+  accountButton.setAttribute('aria-label','Login atau daftar akun pelanggan');
+  cartStatus.textContent=catalogSessionError
+   ?`Produk bisa ditambahkan tanpa login. ${catalogSessionError} Login atau daftar akun diperlukan untuk checkout.`
+   :'Produk bisa ditambahkan tanpa login. Login atau daftar akun diperlukan untuk checkout.';
+ }
+ document.querySelectorAll('.catalog-add-button').forEach(button=>{
+  button.disabled=false;
+  button.innerHTML=`${catalogCartIconMarkup}<span>Masukkan Keranjang</span>`;
+  button.setAttribute('aria-label',`Masukkan ${catalogProducts[Number(button.dataset.productIndex)].name} ke keranjang`);
+ });
+ document.querySelectorAll('.catalog-buy-now-button').forEach(button=>{
+  button.disabled=!catalogSessionReady;
+  button.textContent='Beli Sekarang';
+ });
+}
+
+async function requestCatalogCustomerApi(endpoint,body){
+ let response;
+ try{
+  response=await fetch(endpoint,{
+   method:body?'POST':'GET',
+   credentials:'same-origin',
+   headers:body?{'Content-Type':'application/json'}:undefined,
+   body:body?JSON.stringify(body):undefined
+  });
+ }catch(error){
+  throw new Error('Server akun tidak dapat dihubungi. Buka website melalui server Node.js.');
+ }
+ let result;
+ try{
+  result=await response.json();
+ }catch(error){
+  throw new Error('Respons server akun tidak valid. Pastikan server website berjalan.');
+ }
+ if(!response.ok)throw new Error(result.error||'Permintaan akun gagal.');
+ return result;
+}
+
+function openCatalogAuth(panel='register',message=''){
+ const selectedPanel=panel==='login'?catalogLoginPanel:panel==='account'?catalogAccountPanel:catalogRegisterPanel;
+ const title=panel==='login'?'Login Pelanggan':panel==='account'?'Akun Pelanggan':'Daftar Akun';
+ const subtitle=panel==='login'
+  ?'Masuk untuk menambahkan barang ke keranjang.'
+  :panel==='account'?'Informasi akun pelanggan Anda.':'Buat akun atau login sebelum memesan.';
+ setCatalogAuthPanel(selectedPanel,title,subtitle);
+ showCatalogAuthNotice(message);
+ if(!catalogAuthDialog.open)catalogAuthDialog.showModal();
+}
+
+function renderCatalogCart(){
+ const list=document.getElementById('catalogCartItems');
+ const empty=document.getElementById('catalogCartEmpty');
+ const count=document.getElementById('catalogCartCount');
+ const productCount=document.getElementById('catalogCartProductCount');
+ const totalElement=document.getElementById('catalogCartTotal');
+ const checkoutButton=document.getElementById('catalogCheckoutButton');
+ list.replaceChildren();
+ let subtotal=0;
+ let itemCount=0;
+ catalogCart.forEach((quantity,index)=>{
+  const product=catalogProducts[index];
+  const lineTotal=product.price*quantity;
+  subtotal+=lineTotal;
+  itemCount+=quantity;
+
+  const row=document.createElement('div');
+  row.className='catalog-cart-item';
+  const details=document.createElement('span');
+  details.className='catalog-cart-item-name';
+  details.append(document.createTextNode(product.name));
+  const unitPrice=document.createElement('small');
+  unitPrice.textContent=`${formatCatalogRupiah(product.price)} / ${product.unit}`;
+  details.append(unitPrice);
+
+  const quantityInput=document.createElement('input');
+  quantityInput.className='catalog-cart-item-quantity';
+  quantityInput.type='number';
+  quantityInput.min='1';
+  quantityInput.max='1000';
+  quantityInput.step='1';
+  quantityInput.value=quantity;
+  quantityInput.setAttribute('aria-label',`Jumlah ${product.name}`);
+  quantityInput.addEventListener('change',()=>{
+   const nextQuantity=Number(quantityInput.value);
+   if(!Number.isSafeInteger(nextQuantity)||nextQuantity<1||nextQuantity>1000){
+    quantityInput.value=quantity;
+    return;
+   }
+   catalogCart.set(index,nextQuantity);
+   renderCatalogCart();
+  });
+
+  const lineTotalElement=document.createElement('strong');
+  lineTotalElement.className='catalog-cart-item-price';
+  lineTotalElement.textContent=formatCatalogRupiah(lineTotal);
+  const removeButton=document.createElement('button');
+  removeButton.className='catalog-cart-remove';
+  removeButton.type='button';
+  removeButton.textContent='Hapus';
+  removeButton.setAttribute('aria-label',`Hapus ${product.name} dari keranjang`);
+  removeButton.addEventListener('click',()=>{
+   catalogCart.delete(index);
+   renderCatalogCart();
+  });
+
+  row.append(details,quantityInput,lineTotalElement,removeButton);
+  list.append(row);
+ });
+ empty.hidden=catalogCart.size>0;
+ count.textContent=itemCount;
+ productCount.textContent=`${catalogCart.size} produk`;
+ totalElement.textContent=formatCatalogRupiah(subtotal);
+ checkoutButton.disabled=catalogCart.size===0;
+}
+
+function addCatalogProduct(index,quantity){
+ const product=catalogProducts[index];
+ if(!product)throw new Error('Produk yang dipilih tidak ditemukan.');
+ const nextQuantity=(catalogCart.get(index)||0)+quantity;
+ if(!Number.isSafeInteger(nextQuantity)||nextQuantity>1000){
+  document.getElementById('catalogCartStatus').textContent='Jumlah maksimum per produk adalah 1.000.';
+  return;
+ }
+ catalogCart.set(index,nextQuantity);
+ renderCatalogCart();
+ document.getElementById('catalogCartStatus').textContent=`${product.name} berhasil ditambahkan ke keranjang.`;
+}
+
+function getCatalogSelection(button){
+ const index=Number(button.dataset.productIndex);
+ const quantityInput=button.closest('.catalog-product').querySelector('[data-product-quantity]');
+ const quantity=Number(quantityInput.value);
+ if(!quantityInput.reportValidity()||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000){
+  quantityInput.focus();
+  return null;
+ }
+ return {index,quantity};
+}
+
+function handoffCatalogCheckout(items){
+ try{
+  sessionStorage.setItem('teras-sembako-pending-product-cart',JSON.stringify(items));
+ }catch(error){
+  console.error('Keranjang gagal diteruskan ke checkout:',error);
+  document.getElementById('catalogCartStatus').textContent='Keranjang tidak dapat diteruskan. Periksa pengaturan penyimpanan browser lalu coba lagi.';
+  return;
+ }
+ window.location.href='index.html?checkout=produk#produk';
+}
+
+async function continueCatalogCheckout(){
+ if(catalogCart.size===0)return;
+ if(!catalogSessionReady){
+  document.getElementById('catalogCartStatus').textContent='Status akun masih diperiksa. Silakan coba kembali.';
+  return;
+ }
+ if(!catalogCustomerAuthenticated){
+  pendingCatalogCheckout=true;
+  openCatalogAuth('register','Login atau daftar akun untuk melanjutkan checkout.');
+  return;
+ }
+ const items=Array.from(catalogCart,([productIndex,quantity])=>({productIndex,quantity}));
+ handoffCatalogCheckout(items);
+}
+
+function completeCatalogAuthentication(customer){
+ catalogCustomer=customer;
+ catalogCustomerAuthenticated=true;
+ catalogSessionError='';
+ updateCatalogAccountState();
+ showCatalogAuthNotice('');
+ catalogAuthDialog.close();
+ if(pendingCatalogCheckout){
+  pendingCatalogCheckout=false;
+  continueCatalogCheckout();
+ }
+ if(pendingCatalogBuyNow){
+  const pending=pendingCatalogBuyNow;
+  pendingCatalogBuyNow=null;
+  handoffCatalogCheckout([{productIndex:pending.index,quantity:pending.quantity}]);
+ }
+}
+
+document.getElementById('catalogAccountButton').addEventListener('click',()=>{
+ if(catalogCustomerAuthenticated){
+  window.location.href='index.html#profil';
+  return;
+ }
+ openCatalogAuth('register');
+});
+document.getElementById('catalogOrdersButton').addEventListener('click',async()=>{
+ if(!catalogSessionReady)await catalogSessionPromise;
+ if(catalogCustomerAuthenticated){
+  window.location.href='index.html#profil';
+ }else{
+  openCatalogAuth('login','Login untuk melihat pesanan dan riwayat pembelian Anda.');
+ }
+});
+document.getElementById('catalogAuthClose').addEventListener('click',()=>catalogAuthDialog.close());
+catalogAuthDialog.addEventListener('click',event=>{
+ if(event.target===catalogAuthDialog)catalogAuthDialog.close();
+});
+document.getElementById('catalogShowLogin').addEventListener('click',()=>openCatalogAuth('login'));
+document.getElementById('catalogShowRegister').addEventListener('click',()=>openCatalogAuth('register'));
+
+catalogRegisterForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!catalogRegisterForm.reportValidity())return;
+ const details=Object.fromEntries(new FormData(catalogRegisterForm));
+ if(details.password!==details.confirmPassword){
+  showCatalogAuthNotice('Password dan ulangi password harus sama.','error');
+  return;
+ }
+ delete details.confirmPassword;
+ if(!details.email.trim()&&!details.phone.trim()){
+  showCatalogAuthNotice('Masukkan email atau nomor HP untuk membuat akun.','error');
+  return;
+ }
+ const submitButton=catalogRegisterForm.querySelector('button[type="submit"]');
+ submitButton.disabled=true;
+ showCatalogAuthNotice('Menyimpan pendaftaran...','pending');
+ try{
+  const result=await requestCatalogCustomerApi('/api/customer/register',details);
+  catalogRegisterForm.reset();
+  completeCatalogAuthentication(result.customer);
+ }catch(error){
+  showCatalogAuthNotice(error.message,'error');
+ }finally{
+  submitButton.disabled=false;
+ }
+});
+
+catalogLoginForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!catalogLoginForm.reportValidity())return;
+ const credentials=Object.fromEntries(new FormData(catalogLoginForm));
+ const submitButton=catalogLoginForm.querySelector('button[type="submit"]');
+ submitButton.disabled=true;
+ showCatalogAuthNotice('Memeriksa akun...','pending');
+ try{
+  const result=await requestCatalogCustomerApi('/api/customer/login',credentials);
+  catalogLoginForm.reset();
+  completeCatalogAuthentication(result.customer);
+ }catch(error){
+  showCatalogAuthNotice(error.message,'error');
+ }finally{
+  submitButton.disabled=false;
+ }
+});
+
+document.getElementById('catalogLogoutButton').addEventListener('click',async event=>{
+ const button=event.currentTarget;
+ button.disabled=true;
+ try{
+  await requestCatalogCustomerApi('/api/customer/logout',{});
+  catalogCustomer=null;
+  catalogCustomerAuthenticated=false;
+  catalogCart.clear();
+  renderCatalogCart();
+  updateCatalogAccountState();
+  setCatalogAuthPanel(catalogRegisterPanel,'Daftar Akun','Masuk atau daftar untuk memesan produk.');
+  showCatalogAuthNotice('Anda berhasil keluar dari akun.','success');
+ }catch(error){
+  showCatalogAuthNotice(error.message,'error');
+ }finally{
+  button.disabled=false;
+ }
+});
+
+document.getElementById('semua-produk').addEventListener('click',event=>{
+ const stepButton=event.target.closest('[data-quantity-step]');
+ if(stepButton){
+ const quantityInput=stepButton.closest('.quantity-stepper').querySelector('input');
+ const current=Number(quantityInput.value)||Number(quantityInput.min)||1;
+ const minimum=Number(quantityInput.min)||1;
+ const maximum=Number(quantityInput.max)||1000;
+ quantityInput.value=Math.min(maximum,Math.max(minimum,current+Number(stepButton.dataset.quantityStep)));
+ return;
+ }
+ const addButton=event.target.closest('.catalog-add-button');
+ if(addButton){
+ const selection=getCatalogSelection(addButton);
+ if(selection)addCatalogProduct(selection.index,selection.quantity);
+ return;
+ }
+ const buyButton=event.target.closest('.catalog-buy-now-button');
+ if(buyButton){
+ const selection=getCatalogSelection(buyButton);
+ if(!selection)return;
+ (async()=>{
+  if(!catalogSessionReady)await catalogSessionPromise;
+  if(!catalogCustomerAuthenticated){
+   pendingCatalogBuyNow=selection;
+   openCatalogAuth('register','Login atau daftar akun untuk melanjutkan checkout produk ini.');
+   return;
+  }
+  handoffCatalogCheckout([{productIndex:selection.index,quantity:selection.quantity}]);
+ })();
+ }
+});
+
+const catalogSessionPromise=requestCatalogCustomerApi('/api/customer/session').then(result=>{
+ catalogCustomerAuthenticated=Boolean(result.authenticated);
+ catalogCustomer=result.authenticated?result.customer:null;
+ catalogSessionError='';
+}).catch(error=>{
+ console.error('Status akun pelanggan gagal diperiksa:',error);
+ catalogSessionError=error.message;
+ catalogCustomerAuthenticated=false;
+ catalogCustomer=null;
+}).finally(()=>{
+ catalogSessionReady=true;
+ updateCatalogAccountState();
+});
+
+document.getElementById('catalogCartButton').addEventListener('click',()=>{
+ document.getElementById('catalogCartPanel').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('catalogCheckoutButton').addEventListener('click',continueCatalogCheckout);
+window.addEventListener('hashchange',()=>filterCatalogCategory());
+mobileMenuButton.addEventListener('click',()=>{
+ const isOpen=mobileMenuButton.getAttribute('aria-expanded')==='true';
+ mobileMenuButton.setAttribute('aria-expanded',String(!isOpen));
+ mobileMenuButton.setAttribute('aria-label',isOpen?'Buka menu':'Tutup menu');
+ primaryNav.classList.toggle('show',!isOpen);
+});
+primaryNav.addEventListener('click',event=>{
+ if(!event.target.closest('a')) return;
+ primaryNav.classList.remove('show');
+ mobileMenuButton.setAttribute('aria-expanded','false');
+ mobileMenuButton.setAttribute('aria-label','Buka menu');
+});
+filterCatalogCategory();
+renderCatalogCart();
+updateCatalogAccountState();
+async function loadStoreCatalog(){
+ try{
+  const response=await fetch('/api/catalog',{cache:'no-store'});
+  if(!response.ok)throw new Error(`Katalog gagal dimuat (HTTP ${response.status}).`);
+  const data=await response.json();
+  if(!Array.isArray(data.products))throw new Error('Daftar produk dari server tidak valid.');
+  const validProducts=data.products.filter(product=>product&&typeof product.name==='string'&&typeof product.category==='string'&&typeof product.unit==='string'&&Number.isSafeInteger(product.price)&&product.price>0&&typeof product.img==='string').map(product=>({...product,stock:Number.isSafeInteger(product.stock)&&product.stock>=0?product.stock:0}));
+  if(validProducts.length!==data.products.length)throw new Error('Sebagian data produk dari server tidak valid.');
+  renderCatalogProducts(validProducts);
+ }catch(error){
+  console.error('Katalog toko gagal diperbarui:',error);
+ }
+}
+loadStoreCatalog();
+</script>
+<script src="js/clock.js" defer></script>
+</body>
+</html>

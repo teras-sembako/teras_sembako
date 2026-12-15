@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: teras-sembako
+    repo: https://github.com/teras-sembako/terassembako030-gmail.com.git
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CHAT_ADMIN_PASSWORD
+        sync: false

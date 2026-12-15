@@ -1,0 +1,1 @@
+{"name":"teras-sembako","version":"1.0.0","private":true,"main":"server.js","scripts":{"start":"node server.js","build:netlify":"node scripts/build-netlify-static.js","test":"node --test"},"engines":{"node":">=18"},"dependencies":{"sql.js":"^1.17.0"}}

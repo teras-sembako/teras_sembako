@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teras Sembako | Belanja Hemat, Keluarga Sehat!</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div>📍 Kp. Gg. Cipanjang Desa, RT.004/RW.002, Soreang, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat 40911</div>
+  <div class="topbar-contact">
+    <span class="topbar-clock-icon" aria-hidden="true">◷</span>
+    <time class="topbar-clock" id="liveClock" aria-label="Hari, tanggal, dan waktu saat ini, zona WIB">Memuat waktu...</time>
+    <span class="topbar-timezone">WIB</span>
+    <span class="topbar-contact-detail">☎ <a href="https://wa.me/6281563991640" target="_blank" rel="noopener noreferrer">0815-6399-1640</a></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="logo">
+    <img class="logo-mark" src="logo-teras-sembako.webp" alt="Logo Teras Sembako">
+    <div><strong>TERAS</strong><b>SEMBAKO</b></div>
+  </div>
+
+  <button class="mobile-btn" id="mobileMenuButton" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primaryNav">☰</button>
+
+  <nav id="primaryNav">
+    <a class="overflow-hidden" href="index.html#home">⌂ &nbsp;Beranda</a>
+    <a href="produk.html">Produk⌄</a>
+    <a href="index.html#promo">✿ &nbsp;Promo</a>
+    <a href="index.html#artikel">▣ &nbsp;Artikel</a>
+    <a href="index.html#tentang">Tentang Kami</a>
+    <a href="contact.html">Kontak</a>
+  </nav>
+
+  <div class="actions">
+    <div class="search">
+      <input id="search" type="text" placeholder="Cari produk...">
+      <button onclick="cariProduk()">⌕</button>
+    </div>
+    <button class="cart" id="cartButton" type="button" aria-label="Buka struk keranjang">
+      <svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+      <span id="cartCount">0</span>
+    </button>
+    <button class="customer-orders-button" id="customerOrdersButton" type="button" aria-label="Buka Pesanan Saya">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>Pesanan Saya</span>
+    </button>
+    <button class="login" id="accountButton" type="button">👤 Register</button>
+  </div>
+</header>
+
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-dialog-header">
+    <div>
+      <h2 id="authTitle">Daftar Akun</h2>
+      <p id="authSubtitle">Buat akun pelanggan sebelum masuk.</p>
+    </div>
+    <button class="auth-dialog-close" id="closeAuthDialog" type="button" aria-label="Tutup form akun">×</button>
+  </div>
+  <div class="auth-dialog-body">
+    <p class="auth-notice" id="authNotice" role="status" aria-live="polite" hidden></p>
+    <section class="auth-panel" id="registerPanel">
+      <form class="auth-form" id="registerForm">
+        <label for="registerFullName">Nama lengkap
+          <input id="registerFullName" name="fullName" type="text" autocomplete="name" maxlength="100" required>
+        </label>
+        <label for="registerEmail">Email
+          <input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nama@email.com">
+        </label>
+        <label for="registerPhone">No HP
+          <input id="registerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Contoh: 0815xxxxxxx">
+        </label>
+        <p class="auth-form-hint">Isi minimal salah satu: email atau nomor HP.</p>
+        <label for="registerPassword">Password
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{6,128}" title="Password minimal 6 karakter dan harus memuat huruf besar, huruf kecil, serta angka." aria-describedby="registerPasswordHint" required>
+        </label>
+        <p class="auth-form-hint" id="registerPasswordHint">Minimal 6 karakter, wajib berisi huruf besar, huruf kecil, dan angka.</p>
+        <label for="registerConfirmPassword">Ulangi password
+          <input id="registerConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" maxlength="128" aria-describedby="registerConfirmPasswordHint" required>
+        </label>
+        <p class="auth-form-hint" id="registerConfirmPasswordHint">Masukkan password yang sama.</p>
+        <button class="auth-submit" type="submit">Daftar</button>
+      </form>
+      <p class="auth-switch">Sudah memiliki akun? <button id="showLoginPanel" type="button">Login di sini</button></p>
+    </section>
+    <section class="auth-panel" id="loginPanel" hidden>
+      <form class="auth-form" id="loginForm">
+        <label for="loginIdentifier">Username, email, atau No HP
+          <input id="loginIdentifier" name="identifier" type="text" autocomplete="username" maxlength="254" placeholder="Username, email, atau nomor HP" required>
+        </label>
+        <label for="loginPassword">Password
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        </label>
+        <button class="auth-submit" type="submit">Login</button>
+      </form>
+      <p class="auth-switch">Belum memiliki akun? <button id="showRegisterPanel" type="button">Daftar sekarang</button></p>
+    </section>
+    <section class="auth-panel" id="accountPanel" hidden>
+      <section class="customer-profile-card" aria-labelledby="customerProfileTitle">
+        <div class="customer-profile-heading">
+          <span class="customer-profile-avatar" aria-hidden="true">👤</span>
+          <div>
+            <span class="customer-profile-label">PROFIL PELANGGAN</span>
+            <h3 id="customerProfileTitle"><span id="customerAccountName"></span></h3>
+            <p>Informasi akun yang digunakan untuk berbelanja.</p>
+          </div>
+        </div>
+      </section>
+      <dl class="auth-account-details">
+        <div><dt>Username</dt><dd id="customerAccountUsername"></dd></div>
+        <div><dt>Email</dt><dd id="customerAccountEmail"></dd></div>
+        <div><dt>No HP</dt><dd id="customerAccountPhone"></dd></div>
+      </dl>
+      <section class="customer-order-history" id="customerOrderHistory" aria-label="Pesanan dan riwayat pelanggan" hidden>
+        <div class="customer-order-tabs" role="tablist" aria-label="Pesanan dan riwayat">
+          <button type="button" class="customer-order-tab" id="customerActiveOrdersTab" role="tab" aria-controls="customerActiveOrdersView" aria-selected="true" data-dashboard-tab="active">Pesanan Saya</button>
+          <button type="button" class="customer-order-tab" id="customerOrderHistoryTab" role="tab" aria-controls="customerOrderHistoryView" aria-selected="false" data-dashboard-tab="history">Lihat Riwayat Pesanan Saya</button>
+        </div>
+        <div class="customer-order-section" id="customerActiveOrdersView" role="tabpanel" aria-labelledby="customerActiveOrdersTab">
+          <div class="customer-order-section-heading">
+            <div>
+              <span class="customer-profile-label">PANTAU PESANAN</span>
+              <h3 id="customerOrderHistoryTitle">Pesanan Saya</h3>
+            </div>
+          </div>
+          <div class="order-filter-row" role="group" aria-label="Filter pesanan berjalan">
+            <button type="button" class="order-filter-button" data-order-group="active" data-order-filter="aktif" aria-pressed="true">Semua aktif <span data-order-count="aktif">0</span></button>
+            <button type="button" class="order-filter-button" data-order-group="active" data-order-filter="belum_bayar" aria-pressed="false"><svg class="order-filter-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Belum Bayar <span data-order-count="belum_bayar">0</span></button>
+            <button type="button" class="order-filter-button" data-order-group="active" data-order-filter="dikemas" aria-pressed="false"><svg class="order-filter-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Dikemas <span data-order-count="dikemas">0</span></button>
+            <button type="button" class="order-filter-button" data-order-group="active" data-order-filter="dikirim" aria-pressed="false"><svg class="order-filter-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12v12H3zM15 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>Dikirim <span data-order-count="dikirim">0</span></button>
+            <button type="button" class="order-filter-button" data-order-group="active" data-order-filter="beri_penilaian" aria-pressed="false"><svg class="order-filter-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>Beri Penilaian <span data-order-count="beri_penilaian">0</span></button>
+          </div>
+          <div class="order-history-list customer-active-order-list" id="customerActiveOrderList"></div>
+        </div>
+        <div class="customer-order-section" id="customerOrderHistoryView" role="tabpanel" aria-labelledby="customerOrderHistoryTab" hidden>
+          <div class="customer-order-section-heading">
+            <div>
+              <span class="customer-profile-label">ARSIP TRANSAKSI</span>
+              <h3>Riwayat Pesanan Saya</h3>
+            </div>
+          </div>
+          <div class="order-filter-row order-history-filters" role="group" aria-label="Filter riwayat pesanan">
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="belum_bayar" aria-pressed="false">Belum Bayar</button>
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="dikemas" aria-pressed="false">Dikemas</button>
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="dikirim" aria-pressed="false">Dikirim</button>
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="selesai" aria-pressed="false">Selesai</button>
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="pengembalian" aria-pressed="false">Pengembalian</button>
+            <button type="button" class="order-filter-button" data-order-group="history" data-order-filter="dibatalkan" aria-pressed="false">Dibatalkan</button>
+          </div>
+          <p class="order-history-status" id="customerOrderHistoryStatus" role="status" aria-live="polite"></p>
+          <div class="order-history-list" id="customerOrderHistoryList"></div>
+        </div>
+        <p class="order-history-disclaimer">Pesanan tersimpan di browser perangkat ini. Status pembayaran pada checkout berdasarkan konfirmasi pelanggan; situs tidak memverifikasi pembayaran atau memperbarui status pengiriman secara otomatis.</p>
+      </section>
+      <button class="auth-submit" id="logoutButton" type="button">Keluar</button>
+    </section>
+  </div>
+</dialog>
+
+<dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+  <div class="cart-dialog-header">
+    <div>
+      <h2 id="cartTitle">Rincian Pemesanan</h2>
+      <p>Ubah jumlah barang untuk memperbarui total pesanan</p>
+    </div>
+    <button class="cart-close" id="closeCart" type="button" aria-label="Tutup struk">×</button>
+  </div>
+  <section class="order-store-info" aria-label="Informasi toko">
+    <img id="storeLogo" src="logo-teras-sembako.webp" alt="Logo Teras Sembako">
+    <div class="order-store-details">
+      <strong>Teras Sembako</strong>
+      <address>Kp. Gg. Cipanjang Desa, RT.004/RW.002, Soreang, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat 40911</address>
+      <a href="https://wa.me/6281563991640" target="_blank" rel="noopener noreferrer">☎ 0815-6399-1640</a>
+    </div>
+  </section>
+  <div class="receipt-meta" aria-label="Nomor dan tanggal struk">
+    <p><span class="receipt-meta-label">No. Struk</span><strong id="receiptNumber">—</strong></p>
+    <p class="receipt-meta-date"><span class="receipt-meta-label">Tanggal</span><time id="receiptDate"></time></p>
+  </div>
+  <section class="order-items" id="cartItems" aria-label="Daftar barang pesanan" aria-live="polite"></section>
+  <form class="customer-order-form" id="customerOrderForm" aria-labelledby="customerOrderTitle">
+    <h3 id="customerOrderTitle">Informasi Pelanggan</h3>
+    <div class="customer-order-fields">
+      <label for="orderCustomerName">Nama lengkap
+        <input id="orderCustomerName" name="customerName" type="text" autocomplete="name" maxlength="100" required>
+      </label>
+      <label for="orderCustomerPhone">Nomor WhatsApp
+        <input id="orderCustomerPhone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+      </label>
+      <label class="customer-order-address" for="orderCustomerAddress">Alamat pengiriman
+        <textarea id="orderCustomerAddress" name="customerAddress" autocomplete="street-address" rows="3" maxlength="300" required></textarea>
+      </label>
+      <label for="deliveryMethod">Metode pengiriman
+        <select id="deliveryMethod" name="deliveryMethod" required>
+          <option value="store_delivery">Diantar ke alamat oleh toko</option>
+          <option value="shopee">Pengiriman lewat Shopee</option>
+          <option value="gojek">Gojek / GoSend</option>
+          <option value="grab">Grab / GrabExpress</option>
+          <option value="pickup">Ambil di toko</option>
+        </select>
+      </label>
+      <div class="delivery-app-info" id="deliveryAppInfo" hidden>
+        <p id="deliveryAppNote">Tarif toko Rp 3.000 per kilometer. Masukkan jarak rute dari aplikasi untuk menghitung ongkir.</p>
+        <div class="delivery-rate-table-wrapper">
+          <table class="delivery-rate-table">
+            <thead>
+              <tr><th scope="col">Aplikasi</th><th scope="col">Tarif toko per km</th><th scope="col">Perhitungan</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Gojek / GoSend</th><td>Rp 3.000</td><td>Tarif x jarak</td></tr>
+              <tr><th scope="row">Shopee</th><td>Rp 3.000</td><td>Tarif x jarak</td></tr>
+              <tr><th scope="row">Grab / GrabExpress</th><td>Rp 3.000</td><td>Tarif x jarak</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="delivery-rate-disclaimer">Tarif Rp 3.000/km adalah tarif toko, bukan tarif resmi aplikasi. Cek jarak rute di aplikasi yang dipilih, lalu masukkan jaraknya di bawah.</p>
+        <a id="deliveryAppLink" href="https://shopee.co.id/" target="_blank" rel="noopener noreferrer">Buka Shopee</a>
+      </div>
+      <label id="deliveryDistanceField" for="deliveryDistance" hidden>Jarak dari aplikasi (km)
+        <input id="deliveryDistance" name="deliveryDistance" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Contoh: 2.5">
+      </label>
+      <p class="delivery-calculated-fee" id="deliveryCalculatedFeeField" hidden>Ongkir otomatis: <strong id="deliveryCalculatedFee">Masukkan jarak di atas</strong></p>
+      <label for="orderCustomerNote">Catatan pesanan (opsional)
+        <textarea id="orderCustomerNote" name="customerNote" rows="2" maxlength="300" placeholder="Contoh: patokan alamat atau waktu pengiriman"></textarea>
+      </label>
+      <label for="orderPaymentReference">Catatan / referensi pembayaran (opsional)
+        <input id="orderPaymentReference" name="paymentReference" type="text" maxlength="100" placeholder="Isi jika sudah melakukan pembayaran">
+      </label>
+    </div>
+    <p class="customer-order-hint">Untuk kurir aplikasi, cek jarak rute di aplikasi lalu masukkan jumlah kilometer; ongkir dihitung otomatis dengan tarif toko Rp 3.000/km. Alamat tidak diperlukan jika ambil di toko.</p>
+    <label class="payment-confirmation" for="paymentConfirmed">
+      <input id="paymentConfirmed" name="paymentConfirmed" type="checkbox" required>
+      <span>Saya sudah menyelesaikan pembayaran dan ingin mengirim konfirmasi pesanan.</span>
+    </label>
+  </form>
+  <div class="cart-summary">
+    <div><span>Jenis barang</span><strong id="cartProductCount">0 produk</strong></div>
+    <div><span>Total kuantitas</span><strong id="cartItemCount">0 item</strong></div>
+    <div><span>Subtotal pesanan</span><strong id="cartSubtotal">Rp 0</strong></div>
+    <div><span>Ongkos kirim</span><strong id="cartShippingFee">Dikonfirmasi toko</strong></div>
+    <div class="cart-total"><span id="cartTotalLabel">Total sementara</span><strong id="cartTotal">Rp 0</strong></div>
+    <p class="cart-shipping-note" id="cartShippingNote">Ongkos kirim akan dikonfirmasi toko; total sementara hanya mencakup barang.</p>
+    <fieldset class="payment-choice">
+      <legend>Pilihan pembayaran</legend>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="qris" checked>
+        <span>QRIS</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="ask">
+        <span>Tanyakan metode lain</span>
+      </label>
+      <p id="paymentNote">Scan QRIS resmi sesuai nominal konfirmasi toko. Setelah pembayaran selesai, tandai konfirmasi di bawah sebelum mengirim pesanan. Situs tidak memproses atau memverifikasi pembayaran otomatis.</p>
+      <figure class="qris-preview" id="qrisPreview" hidden>
+        <img id="qrisImage" src="qr_ID1026560678942_30.07.26_1785367271_1785367271231.jpeg" alt="Kode QRIS resmi Teras Sembako">
+        <figcaption>Scan QRIS, lalu pastikan jumlah pembayaran sesuai konfirmasi toko.</figcaption>
+      </figure>
+    </fieldset>
+    <p class="cart-thank-you">Terima Kasih Atas Kunjungan Anda.</p>
+    <button class="cart-download-button" id="downloadReceipt" type="button" disabled>Unduh invoice sebagai PNG</button>
+    <button class="cart-download-button" id="shareReceiptWhatsApp" type="button" disabled>Bagikan invoice PNG via WhatsApp</button>
+    <p class="cart-action-status" id="cartActionStatus" role="status" aria-live="polite"></p>
+    <a class="cart-order-button" id="sendOrder" target="_blank" rel="noopener noreferrer" aria-disabled="true">Kirim konfirmasi pembayaran via WhatsApp</a>
+  </div>
+</dialog>
+
+<main id="home">
+
+<section class="hero">
+  <img src="assets/hero-banner.jpg" alt="Banner Teras Sembako"> 
+</section>
+
+<section class="section">
+  <section class="container mx-auto px-4 mt-10">
+        <div class="text-center mb-6 flex items-center justify-center space-x-3">
+            <i class="fas fa-leaf text-brand-lightgreen text-xl"></i>
+            <i class="fas fa-leaf text-brand-lightgreen text-xl" style="transform: scaleX(-1);"></i>
+   <div class="title"><i></i><h2>🌿 Kategori Produk 🌿</h2><i></i></div>
+  <div class="categories">
+    <a href="produk.html#beras"><img src="https://javara.co.id/wp-content/uploads/2022/11/milled-rice-bowl-wooden-768x511.jpg"><b>Beras</b></a>
+    <a href="produk.html#minyak-goreng"><img src="https://www.yesdok.com/visual/slideshow/minyak%20goreng-article-1659655841.jpeg?w=1200"><b>Minyak Goreng</b></a>
+    <a href="produk.html#telur"><img src="https://cdn.anteroaceh.com/files/images/20200801-144418-cara-mudah-cek-kualitas-telur-di-rumah.jpg"><b>Telur</b></a>
+    <a href="produk.html#gula-pasir"><img src="https://rsamp.kukarkab.go.id/storage/photos/shares/articles/bahaya-gula-tak-semanis-rasanya-rsud-aji-muhammad-parikesit-tenggarong-kutai-kartanegara.webp"><b>Gula Pasir</b></a>
+    <a href="produk.html#terigu"><img src="https://asset.kompas.com/crops/sC1Q29vZUuaUHsBcw5hOyja8rx0=/4x5:996x667/1200x800/data/photo/2018/01/22/2112625986.jpg"><b>Terigu</b></a>
+    <a class="all" href="produk.html"><span>🛒</span><b>Lihat Semua<br>Produk</b><em>→</em></a>
+  </div>
+</section>
+
+<section class="section" id="produk">
+  <div class="title"><i></i><h2>🌿 Produk Unggulan 🌿</h2><i></i></div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<section id="promo" class="promo">
+  <img id="storePromotionImage" src="assets/promo.jpg" alt="Promo spesial">
+  <div class="promo-copy"><span>PROMO TERBARU</span><h2 id="storePromotionTitle">Promo spesial</h2><p id="storePromotionCaption"></p></div>
+</section>
+
+<section class="benefits">
+  <div>🚚 <b>Pengiriman<br>Cepat & Aman</b></div>
+  <div>🛡️ <b>Produk<br>Berkualitas</b></div>
+  <div>👍 <b>Harga<br>Terjangkau</b></div>
+  <div>💚 <b>Kepuasan<br>Pelanggan Prioritas</b></div>
+</section>
+
+<section class="two-column" id="artikel">
+  <div class="panel">
+    <div class="panel-title"><h2>🌿 Artikel Terbaru</h2><a href="#">Lihat Semua →</a></div>
+    <article><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHBFbNw4lBgQUFKyDDSV5wuVYG-M_iMPdj2zthwQ88pVxLnQidOgdWL08&s=10"><div><h3>Tips Memilih Beras Berkualitas</h3><p>Pilih beras yang pulen dan wangi untuk hasil masakan yang lebih lezat...</p></div><button>Baca Selengkapnya</button></article>
+    <article><img src="assets/article-telur.jpg"><div><h3>Cara Menyimpan Telur dengan Benar</h3><p>Simpan telur di tempat yang sejuk dan kering agar tetap segar...</p></div><button>Baca Selengkapnya</button></article>
+    <article><img src="assets/article-minyak.jpg"><div><h3>Cara Memilih Minyak Goreng yang Baik</h3><p>Pilih minyak goreng dengan kualitas jernih dan tidak berbau menyengat...</p></div><button>Baca Selengkapnya</button></article>
+  </div>
+</section>
+
+<section class="testimonials-section" id="testimoni" aria-labelledby="testimonialsHeading">
+  <div class="testimonials-heading">
+    <div>
+      <p class="testimonials-eyebrow">CERITA DARI PELANGGAN KAMI</p>
+      <h2 id="testimonialsHeading">Belanja Nyaman, Cerita Berkesan</h2>
+      <p class="testimonials-intro">Kami senang menjadi bagian dari kebutuhan harian keluarga Anda. Bagikan pengalaman berbelanja di Teras Sembako.</p>
+    </div>
+    <div class="testimonials-note">
+      <span class="testimonials-note-icon" aria-hidden="true">✦</span>
+      <p>Masukan Anda membantu kami terus memberikan pelayanan terbaik.</p>
+    </div>
+  </div>
+
+  <div class="testimonials-layout">
+    <section class="testimonial-reviews" aria-labelledby="testimonialFeedHeading">
+      <div class="testimonial-card-heading">
+        <span class="testimonial-card-kicker">ULASAN TERBARU</span>
+        <h3 id="testimonialFeedHeading">Suara pelanggan</h3>
+        <p>Pengalaman nyata dari pelanggan Teras Sembako.</p>
+      </div>
+      <p class="testimonial-feed-status" id="testimonialFeedStatus" role="status" aria-live="polite">Memuat testimoni pelanggan...</p>
+      <div class="customer-testimonial-list" id="customerTestimonialList"></div>
+    </section>
+
+    <section class="testimonial-form-card" aria-labelledby="testimonialFormHeading">
+      <div class="testimonial-card-heading">
+        <span class="testimonial-card-kicker">BAGIKAN PENGALAMAN</span>
+        <h3 id="testimonialFormHeading">Kirim testimoni Anda</h3>
+        <p>Ceritakan pengalaman belanja Anda agar pelanggan lain bisa ikut terbantu.</p>
+      </div>
+      <p class="testimonial-login-prompt" id="testimonialLoginPrompt">Login atau daftar akun untuk mengisi testimoni.</p>
+      <button class="testimonial-login-button" id="testimonialLoginButton" type="button">Login / Daftar</button>
+      <form id="testimonialForm">
+        <fieldset class="testimonial-fields" id="testimonialFields" disabled>
+          <legend>Form testimoni</legend>
+          <div class="testimonial-profile-fields">
+            <label for="testimonialCustomerName">Nama pelanggan
+              <input id="testimonialCustomerName" type="text" autocomplete="name" readonly>
+            </label>
+            <label for="testimonialCustomerPhone">No. HP
+              <input id="testimonialCustomerPhone" type="tel" autocomplete="tel" readonly>
+            </label>
+          </div>
+          <fieldset class="testimonial-rating">
+            <legend>Penilaian bintang (1-5)</legend>
+            <div class="testimonial-rating-options">
+              <label><input type="radio" name="rating" value="1" required><span>★ <span class="testimonial-rating-number">1</span></span></label>
+              <label><input type="radio" name="rating" value="2"><span>★ <span class="testimonial-rating-number">2</span></span></label>
+              <label><input type="radio" name="rating" value="3"><span>★ <span class="testimonial-rating-number">3</span></span></label>
+              <label><input type="radio" name="rating" value="4"><span>★ <span class="testimonial-rating-number">4</span></span></label>
+              <label><input type="radio" name="rating" value="5"><span>★ <span class="testimonial-rating-number">5</span></span></label>
+            </div>
+          </fieldset>
+          <label class="testimonial-message-field" for="testimonialMessage">Pesan testimoni
+            <textarea id="testimonialMessage" name="message" rows="4" maxlength="1000" required placeholder="Bagikan pengalaman Anda berbelanja di Teras Sembako"></textarea>
+          </label>
+          <p class="testimonial-privacy-note"><span aria-hidden="true">🔒</span> Nama akan tampil bersama testimoni. Nomor HP tidak dipublikasikan.</p>
+          <button class="testimonial-submit" id="testimonialSubmit" type="submit">Kirim Testimoni <span aria-hidden="true">→</span></button>
+        </fieldset>
+      </form>
+      <p class="testimonial-submit-status" id="testimonialSubmitStatus" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<footer id="tentang">
+  <div class="footer-grid">
+    <div class="footer-logo"><a class="logo dark" href="index.html#home" aria-label="Teras Sembako - Beranda"><img class="footer-logo-mark" src="logo-teras-sembako.webp" alt=""><span><strong>TERAS</strong><b>SEMBAKO</b></span></a><h3>Belanja Hemat,<br>Keluarga Sehat!</h3></div>
+    <div><h4>Menu</h4><a href="index.html#home">• Beranda</a><a href="produk.html">• Produk</a><a href="index.html#promo">• Promo</a><a href="index.html#artikel">• Artikel</a><a href="index.html#tentang">• Tentang Kami</a><a href="contact.html">• Kontak</a></div>
+    <div><h4>Kategori</h4><a>♙ Beras</a><a>♙ Minyak Goreng</a><a>♙ Telur</a><a>♙ Gula Pasir</a><a>♙ Terigu</a></div>
+    <div><h4>Kontak Kami</h4><p>⌖ Kp. Gg. Cipanjang Desa, RT.004/RW.002, Soreang, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat 40911</p><p>☎ <a href="https://wa.me/6281563991640" target="_blank" rel="noopener noreferrer">0815-6399-1640</a></p><p>✉ terassembako030@gmail.com</p></div>
+    <div><h4>Berlangganan Info Terbaru</h4><div class="subscribe"><input placeholder="Masukkan email Anda"><button>Langganan</button></div><p>Dapatkan promo dan update produk terbaru langsung ke email Anda.</p></div>
+  </div>
+  <div class="copyright">© 2024 Teras Sembako. All Rights Reserved. <span>Desain & Pengembangan oleh AI</span></div>
+</footer>
+
+<script>
+const products = [
+ {name:'Beras',unit:'1 Kg',price:17000,img:'https://img.magnific.com/foto-premium/setumpuk-karung-goni-berisi-beras_758367-156430.jpg?w=360'},
+ {name:'Minyak Goreng',unit:'2 Liter',price:43000,img:'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/100/MTA-185007761/kunci_mas_full02_ed73875b.webp'},
+ {name:'Telur Ayam',unit:'1 Kg',price:25000,img:'https://cms.disway.id/uploads/90be99c2232658af6b57960af250817b.png'},
+ {name:'Gula Pasir',unit:'1 Kg',price:19000,img:'https://img.lazcdn.com/g/p/0d75b1a2a75c726b23da603dcd2c8194.jpg_720x720q80.jpg'},
+ {name:'Terigu',unit:'1 Kg',price:9000,img:'https://img.lazcdn.com/g/ff/kf/S51f36cb150354896b775f0a268b65196B.jpg_960x960q80.jpg_.webp'}
+];
+let storeCatalogReady=false;
+let pendingCatalogCartImport=false;
+
+const storeAddressLines = [
+ 'Kp. Gg. Cipanjang Desa, RT.004/RW.002',
+ 'Soreang, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat 40911'
+];
+const storePhoneDisplay = '0815-6399-1640';
+const cart = new Map();
+let receiptNumber = '';
+let currentCustomer=null;
+let customerAuthenticated=false;
+let activeOrderFilter='aktif';
+let historyOrderFilter='semua';
+let customerOrdersView='active';
+let customerSessionReady=false;
+let customerAuthRevision=0;
+let customerSessionPromise=Promise.resolve();
+let pendingFeaturedProductAction=null;
+const formatRupiah = (amount, maximumFractionDigits=0) => `Rp ${new Intl.NumberFormat('id-ID',{maximumFractionDigits}).format(amount)}`;
+
+function getProductMeasure(product){
+ const match=product.unit.match(/(\d+(?:[.,]\d+)?)\s*(kilogram|kg|gram|gr|g|liter|litre|l|pcs|buah|pieces?|pc)\b/i);
+ if(!match) return {quantity:1,unit:product.unit,price:product.price};
+
+ const quantity=Number(match[1].replace(',','.'));
+ const rawUnit=match[2].toLowerCase();
+ const unit=/^(kilogram|kg)$/.test(rawUnit)?'kg'
+  :/^(gram|gr|g)$/.test(rawUnit)?'g'
+  :/^(liter|litre|l)$/.test(rawUnit)?'liter'
+  :'pcs';
+ return {quantity,unit,price:product.price/quantity};
+}
+
+function formatMeasureQuantity(quantity){
+ return new Intl.NumberFormat('id-ID',{maximumFractionDigits:3}).format(quantity);
+}
+
+const deliveryMethods={
+ store_delivery:{label:'Diantar ke alamat oleh toko'},
+ shopee:{label:'Pengiriman lewat Shopee',appName:'Shopee',url:'https://shopee.co.id/',ratePerKm:3000},
+ gojek:{label:'Gojek / GoSend',appName:'GoSend',url:'https://www.gojek.com/gosend/',ratePerKm:3000},
+ grab:{label:'Grab / GrabExpress',appName:'GrabExpress',url:'https://express.grab.com/id',ratePerKm:3000},
+ pickup:{label:'Ambil di toko'}
+};
+
+function getDeliveryMethod(){
+ return document.getElementById('deliveryMethod').value;
+}
+
+function getDeliveryFee(){
+ const method=getDeliveryMethod();
+ if(method==='pickup') return 0;
+ if(method==='store_delivery') return null;
+ const value=document.getElementById('deliveryDistance').value.trim();
+ if(!value) return null;
+ const distance=Number(value);
+ if(!Number.isFinite(distance)||distance<=0) return null;
+ const fee=Math.round(distance*deliveryMethods[method].ratePerKm);
+ return Number.isSafeInteger(fee)?fee:null;
+}
+
+function updateDeliveryForm(){
+ const method=getDeliveryMethod();
+ const info=deliveryMethods[method];
+ const deliveryMethod=document.getElementById('deliveryMethod');
+ const address=document.getElementById('orderCustomerAddress');
+ const addressLabel=address.closest('label');
+ const distanceInput=document.getElementById('deliveryDistance');
+ const distanceField=document.getElementById('deliveryDistanceField');
+ const calculatedFeeField=document.getElementById('deliveryCalculatedFeeField');
+ const appInfo=document.getElementById('deliveryAppInfo');
+
+ if(deliveryMethod.dataset.previousValue!==method){
+  distanceInput.value='';
+  deliveryMethod.dataset.previousValue=method;
+ }
+ const isPickup=method==='pickup';
+ addressLabel.hidden=isPickup;
+ address.required=!isPickup;
+ distanceField.hidden=!info.url;
+ distanceInput.required=Boolean(info.url);
+ calculatedFeeField.hidden=!info.url;
+ appInfo.hidden=!info.url;
+
+ if(info.url){
+  document.getElementById('deliveryAppLink').href=info.url;
+  document.getElementById('deliveryAppLink').textContent=`Buka ${info.appName}`;
+  document.getElementById('deliveryAppNote').textContent=`Tarif toko untuk ${info.appName}: ${formatRupiah(info.ratePerKm)}/km. Cek jarak rute di aplikasi dan masukkan jumlah kilometernya.`;
+ }
+
+ updateCartSummary();
+}
+
+function formatReceiptDate(date){
+ return new Intl.DateTimeFormat('id-ID',{
+  weekday:'long',
+  day:'numeric',
+  month:'long',
+  year:'numeric'
+ }).format(date);
+}
+
+function updateReceiptMetadata(date=new Date()){
+ const numberElement=document.getElementById('receiptNumber');
+ const dateElement=document.getElementById('receiptDate');
+ if(cart.size===0){
+  receiptNumber='';
+  numberElement.textContent='—';
+  dateElement.textContent='';
+  dateElement.removeAttribute('datetime');
+  return;
+ }
+ if(!receiptNumber) receiptNumber=`TS-${Math.floor(100000+Math.random()*900000)}`;
+ numberElement.textContent=receiptNumber;
+ dateElement.textContent=formatReceiptDate(date);
+ dateElement.setAttribute('datetime',`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`);
+}
+
+function escapeProductText(value){
+ return String(value).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+}
+
+function renderProducts(list=products){
+ const grid=document.getElementById('productGrid');
+ grid.innerHTML=list.map(p=>{
+  const productIndex=products.indexOf(p);
+  const name=escapeProductText(p.name),unit=escapeProductText(p.unit),image=escapeProductText(p.img);
+  const stock=Number.isSafeInteger(p.stock)&&p.stock>=0?p.stock:0;
+  const available=stock>0;
+  return `
+  <article class="product">
+    <img src="${image}" alt="${name}">
+    <h3>${name}</h3>
+    <small>${unit}</small>
+    <div class="price">${formatRupiah(p.price)}</div>
+    <div class="rating">★★★★★ <span>(5.0)</span></div>
+    <div class="product-purchase-controls">
+      <div class="product-purchase-toolbar">
+        <div class="product-quantity-control">
+          <label class="product-quantity-label" for="featuredQuantity${productIndex}">Kuantitas</label>
+          <span class="quantity-stepper">
+            <button type="button" class="quantity-step-button" data-quantity-step="-1" aria-label="Kurangi kuantitas">−</button>
+            <input id="featuredQuantity${productIndex}" class="product-quantity-input" data-featured-quantity type="number" min="1" max="${available ? stock : 1}" step="1" value="${available ? 1 : 0}" inputmode="numeric" ${available ? 'required' : 'disabled'}>
+            <button type="button" class="quantity-step-button" data-quantity-step="1" aria-label="Tambah kuantitas">+</button>
+          </span>
+        </div>
+        <span class="availability-status">${available ? `TERSEDIA · ${stock} PCS` : 'STOK HABIS'}</span>
+      </div>
+      <div class="product-actions">
+        <button type="button" class="add-to-cart" data-product-index="${productIndex}" ${available ? '' : 'disabled'}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+          <span>Masukkan Keranjang</span>
+        </button>
+        <button type="button" class="buy-now" data-product-index="${productIndex}" ${available ? '' : 'disabled'}>Beli Sekarang</button>
+      </div>
+    </div>
+  </article>`;
+ }).join('');
+ updateProductActionLabels();
+}
+
+function updateProductActionLabels(){
+ document.querySelectorAll('.add-to-cart').forEach(button=>{
+  const product=products[Number(button.dataset.productIndex)];
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Masukkan Keranjang</span>';
+  button.setAttribute('aria-label',customerAuthenticated
+   ?`Tambah ${product.name} ke keranjang`
+   :`Tambah ${product.name} ke keranjang tanpa login`);
+ });
+ document.querySelectorAll('.buy-now').forEach(button=>{
+  const product=products[Number(button.dataset.productIndex)];
+  button.textContent='Beli Sekarang';
+  button.setAttribute('aria-label',customerAuthenticated
+   ?`Beli ${product.name} sekarang`
+   :`Daftar atau login untuk membeli ${product.name}`);
+ });
+}
+
+function renderCart(){
+ const itemsElement=document.getElementById('cartItems');
+ itemsElement.replaceChildren();
+
+ if(cart.size===0){
+  const empty=document.createElement('p');
+  empty.className='cart-empty';
+  empty.textContent='Keranjang masih kosong. Silakan pilih produk terlebih dahulu.';
+  itemsElement.appendChild(empty);
+ }else{
+  Array.from(cart).forEach(([productIndex,quantity])=>{
+   const product=products[productIndex];
+   const measure=getProductMeasure(product);
+   const item=document.createElement('article');
+   item.className='order-item';
+
+   const productCell=document.createElement('div');
+   productCell.className='cart-product';
+   const name=document.createElement('strong');
+   name.textContent=product.name;
+   productCell.appendChild(name);
+
+   const quantityCell=document.createElement('div');
+   quantityCell.className='cart-quantity-cell';
+   const quantityInput=document.createElement('input');
+   quantityInput.className='cart-quantity-input';
+   quantityInput.type='number';
+   quantityInput.min='1';
+   quantityInput.step='1';
+   quantityInput.value=quantity;
+   quantityInput.inputMode='numeric';
+   quantityInput.setAttribute('aria-label',`Jumlah ${product.name}`);
+
+   const removeButton=document.createElement('button');
+   removeButton.className='cart-remove-item';
+   removeButton.type='button';
+   removeButton.textContent='×';
+   removeButton.setAttribute('aria-label',`Hapus ${product.name} dari pesanan`);
+   removeButton.addEventListener('click',()=>{
+    cart.delete(productIndex);
+    renderCart();
+   });
+
+   const detailCell=document.createElement('div');
+   detailCell.className='order-item-details';
+   detailCell.textContent=`Satuan ${formatMeasureQuantity(measure.quantity)} ${measure.unit} · Harga ${formatRupiah(measure.price,2)}/${measure.unit}`;
+
+   const lineTotalCell=document.createElement('strong');
+   lineTotalCell.className='order-item-total';
+   lineTotalCell.textContent=`Total ${formatRupiah(product.price*quantity)}`;
+
+   quantityInput.addEventListener('input',()=>{
+    const newQuantity=Number(quantityInput.value);
+    if(!Number.isSafeInteger(newQuantity)||newQuantity<1) return;
+    cart.set(productIndex,newQuantity);
+    lineTotalCell.textContent=`Total ${formatRupiah(product.price*newQuantity)}`;
+    updateCartSummary();
+   });
+   quantityInput.addEventListener('change',()=>{
+    const newQuantity=Number(quantityInput.value);
+    if(Number.isSafeInteger(newQuantity)&&newQuantity>0) cart.set(productIndex,newQuantity);
+    else quantityInput.value=cart.get(productIndex)||1;
+    renderCart();
+   });
+
+   quantityCell.append(quantityInput,removeButton);
+   item.append(productCell,quantityCell,detailCell,lineTotalCell);
+   itemsElement.appendChild(item);
+  });
+ }
+
+ updateCartSummary();
+}
+
+function updateCartSummary(){
+ let itemCount=0;
+ let subtotal=0;
+ updateReceiptMetadata();
+ cart.forEach((quantity,productIndex)=>{
+  itemCount+=quantity;
+  subtotal+=products[productIndex].price*quantity;
+ });
+ document.getElementById('cartCount').textContent=itemCount;
+ document.getElementById('cartProductCount').textContent=`${cart.size} produk`;
+ document.getElementById('cartItemCount').textContent=`${itemCount} item`;
+ document.getElementById('cartSubtotal').textContent=formatRupiah(subtotal);
+ const deliveryFee=getDeliveryFee();
+ const deliveryMethod=getDeliveryMethod();
+ document.getElementById('deliveryCalculatedFee').textContent=deliveryFee===null
+  ?'Masukkan jarak di atas'
+  :formatRupiah(deliveryFee);
+ document.getElementById('cartShippingFee').textContent=deliveryFee===null
+  ?deliveryMethod==='store_delivery'?'Dikonfirmasi toko':'Masukkan jarak'
+  :formatRupiah(deliveryFee);
+ document.getElementById('cartTotalLabel').textContent=deliveryFee===null?'Total sementara':'Total barang + ongkir';
+ document.getElementById('cartTotal').textContent=formatRupiah(subtotal+(deliveryFee===null?0:deliveryFee));
+ document.getElementById('cartShippingNote').textContent=deliveryFee!==null
+  ?deliveryMethod==='pickup'?'Pesanan diambil di toko; tidak ada biaya pengiriman.':'Ongkir dihitung otomatis dari tarif toko Rp 3.000/km dan jarak yang dimasukkan.'
+  :deliveryMethod==='store_delivery'?'Ongkos kirim akan dikonfirmasi toko; total sementara hanya mencakup barang.':'Masukkan jarak rute dari aplikasi untuk menghitung ongkir.';
+ const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
+ document.getElementById('qrisPreview').hidden=cart.size===0||paymentMethod!=='qris';
+ document.getElementById('downloadReceipt').disabled=cart.size===0;
+ document.getElementById('shareReceiptWhatsApp').disabled=cart.size===0;
+ updateOrderLink(subtotal);
+}
+
+function updateOrderLink(subtotal){
+ const orderLink=document.getElementById('sendOrder');
+ if(cart.size===0){
+  orderLink.href='#';
+  orderLink.setAttribute('aria-disabled','true');
+  return;
+ }
+
+ const orderLines=[];
+ let itemCount=0;
+ Array.from(cart).forEach(([productIndex,quantity],index)=>{
+  const product=products[productIndex];
+  const measure=getProductMeasure(product);
+  itemCount+=quantity;
+  if(index)orderLines.push('');
+  orderLines.push(
+   `${index+1}. ${product.name}`,
+   `   • Jumlah: ${quantity} x ${formatMeasureQuantity(measure.quantity)} ${measure.unit}`,
+   `   • Harga satuan: ${formatRupiah(measure.price,2)} / ${measure.unit}`,
+   `   • Subtotal: ${formatRupiah(product.price*quantity)}`
+  );
+ });
+ const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
+ const paymentLabel=paymentMethod==='qris'?'QRIS':'Metode lain sesuai konfirmasi toko';
+ const paymentConfirmed=document.getElementById('paymentConfirmed').checked;
+ const deliveryMethod=getDeliveryMethod();
+ const deliveryInfo=deliveryMethods[deliveryMethod];
+ const deliveryFee=getDeliveryFee();
+ const deliveryTotal=subtotal+(deliveryFee===null?0:deliveryFee);
+ const deliveryDistance=deliveryInfo.url?document.getElementById('deliveryDistance').value.trim():'';
+ const customerName=document.getElementById('orderCustomerName').value.trim();
+ const customerPhone=document.getElementById('orderCustomerPhone').value.trim();
+ const customerAddress=deliveryMethod==='pickup'
+  ?'Ambil di toko'
+  :document.getElementById('orderCustomerAddress').value.trim();
+ const customerNote=document.getElementById('orderCustomerNote').value.trim();
+ const paymentReference=document.getElementById('orderPaymentReference').value.trim();
+ const deliveryFeeLabel=deliveryFee===null
+  ?deliveryMethod==='store_delivery'?'Dikonfirmasi toko (belum termasuk total)':'Belum dihitung; jarak belum diisi'
+  :formatRupiah(deliveryFee);
+ const orderTotalLabel=deliveryFee===null
+  ?`${formatRupiah(subtotal)} (belum termasuk ongkir)`
+  :formatRupiah(deliveryTotal);
+ const message=[
+  `Halo Teras Sembako, saya ingin checkout pesanan (No. Struk: ${receiptNumber}):`,
+  '',
+  'DATA PELANGGAN',
+  `Nama: ${customerName}`,
+  `Nomor WhatsApp: ${customerPhone}`,
+  `Catatan pesanan: ${customerNote||'-'}`,
+  `Catatan / referensi pembayaran: ${paymentReference||'-'}`,
+  '',
+  'PENGIRIMAN',
+  `Metode pengiriman: ${deliveryInfo.label}`,
+  `Alamat tujuan: ${customerAddress}`,
+  `Jarak pengiriman: ${deliveryDistance?`${deliveryDistance} km`:'-'}`,
+  `Tarif toko: ${deliveryInfo.ratePerKm?`${formatRupiah(deliveryInfo.ratePerKm)}/km`:'-'}`,
+  `Ongkos kirim: ${deliveryFeeLabel}`,
+  `Link layanan: ${deliveryInfo.url||'-'}`,
+  '',
+  `Status pembayaran: ${paymentConfirmed?'Sudah dibayar (dikonfirmasi pelanggan)':'Belum dikonfirmasi'}`,
+  `Metode pembayaran: ${paymentLabel}`,
+  '',
+  'RINCIAN PESANAN',
+  ...orderLines,
+  '',
+  `Total kuantitas: ${itemCount} item`,
+  `Total pesanan: ${orderTotalLabel}`,
+  '',
+  'Mohon konfirmasi ketersediaan barang dan ongkos kirim.'
+ ].join('\n');
+ orderLink.href=`https://wa.me/6281563991640?text=${encodeURIComponent(message)}`;
+ orderLink.setAttribute('aria-disabled','false');
+}
+
+async function downloadReceiptPng(shareViaWhatsApp=false){
+ if(cart.size===0) return;
+
+ const downloadButton=document.getElementById('downloadReceipt');
+ const shareButton=document.getElementById('shareReceiptWhatsApp');
+ const status=document.getElementById('cartActionStatus');
+ const qrisImage=document.getElementById('qrisImage');
+ const storeLogo=document.getElementById('storeLogo');
+ const receiptIssuedAt=new Date();
+ const customerName=document.getElementById('orderCustomerName').value.trim();
+ const customerPhone=document.getElementById('orderCustomerPhone').value.trim();
+ const deliveryMethod=getDeliveryMethod();
+ const deliveryInfo=deliveryMethods[deliveryMethod];
+ const customerAddress=deliveryMethod==='pickup'
+  ?'Ambil di toko'
+  :document.getElementById('orderCustomerAddress').value.trim();
+ const customerNote=document.getElementById('orderCustomerNote').value.trim();
+ const paymentReference=document.getElementById('orderPaymentReference').value.trim();
+ const paymentConfirmed=document.getElementById('paymentConfirmed').checked;
+ const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
+ updateReceiptMetadata(receiptIssuedAt);
+ const usesQris=paymentMethod==='qris';
+ let canShareInvoice=false;
+ if(shareViaWhatsApp&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
+  try{
+   canShareInvoice=navigator.canShare({
+    files:[new File([],'invoice.png',{type:'image/png'})]
+   });
+  }catch(error){
+   console.error('Pemeriksaan berbagi invoice gagal:',error);
+  }
+ }
+ const whatsappWindow=shareViaWhatsApp&&!canShareInvoice
+  ?window.open('about:blank','_blank')
+  :null;
+ downloadButton.disabled=true;
+ shareButton.disabled=true;
+ status.textContent='Menyiapkan invoice PNG...';
+ const restoreActionButtons=()=>{
+  downloadButton.disabled=cart.size===0;
+  shareButton.disabled=cart.size===0;
+ };
+ const failInvoice=(message)=>{
+  if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.close();
+  restoreActionButtons();
+  status.textContent=message;
+ };
+
+ const imagesToLoad=usesQris?[['logo toko',storeLogo],['QRIS',qrisImage]]:[['logo toko',storeLogo]];
+ for(const [imageName,image] of imagesToLoad){
+  try{
+   if(!image.complete){
+    await new Promise((resolve,reject)=>{
+     image.addEventListener('load',resolve,{once:true});
+     image.addEventListener('error',reject,{once:true});
+    });
+   }
+   await image.decode();
+  }catch(error){
+   console.error(`Gambar ${imageName} gagal dimuat untuk invoice:`,error);
+   failInvoice(`Gambar ${imageName} gagal dimuat. Periksa file di folder proyek.`);
+   return;
+  }
+  if(!image.naturalWidth){
+   failInvoice(`Gambar ${imageName} tidak dapat digunakan untuk membuat invoice.`);
+   return;
+  }
+ }
+
+ const items=Array.from(cart,([productIndex,quantity])=>({
+  product:products[productIndex],
+  quantity
+ }));
+ const itemCount=items.reduce((sum,item)=>sum+item.quantity,0);
+ const subtotal=items.reduce((sum,item)=>sum+item.product.price*item.quantity,0);
+ const deliveryFee=getDeliveryFee();
+ const total=subtotal+(deliveryFee===null?0:deliveryFee);
+ const canvas=document.createElement('canvas');
+ const context=canvas.getContext('2d');
+ if(!context){
+  failInvoice('Browser tidak mendukung pembuatan gambar invoice.');
+  return;
+ }
+
+ const width=1200;
+ const padding=72;
+ const rowHeight=84;
+ canvas.width=width;
+ canvas.height=1;
+ context.font='15px Arial';
+ const wrapInvoiceText=(text,maxWidth)=>{
+  const words=String(text||'-').split(/\s+/);
+  const lines=[];
+  let line='';
+  words.forEach(word=>{
+   const candidate=line?`${line} ${word}`:word;
+   if(line&&context.measureText(candidate).width>maxWidth){
+    lines.push(line);
+    line=word;
+   }else{
+    line=candidate;
+   }
+  });
+  if(line)lines.push(line);
+  return lines.length?lines:['-'];
+ };
+ const customerDetails=[
+  ['Nama pelanggan',customerName||'-'],
+  ['Nomor WhatsApp',customerPhone||'-'],
+  ['Alamat pengiriman',customerAddress||'-'],
+  ['Metode pengiriman',deliveryInfo.label],
+  ['Jarak pengiriman',deliveryInfo.url?`${document.getElementById('deliveryDistance').value.trim()||'-'} km`:'-'],
+  ['Pembayaran',`${paymentMethod==='qris'?'QRIS':'Metode lain'} · ${paymentConfirmed?'dikonfirmasi pelanggan':'belum dikonfirmasi'}`],
+  ['Referensi pembayaran',paymentReference||'-'],
+  ['Catatan pesanan',customerNote||'-']
+ ].map(([label,value])=>({
+  label,
+  lines:wrapInvoiceText(value,width-2*padding-220)
+ }));
+ const customerDetailsY=354;
+ const customerDetailsHeight=52+customerDetails.reduce(
+  (height,detail)=>height+Math.max(1,detail.lines.length)*21+8,
+  0
+ );
+ const itemsHeadingY=customerDetailsY+customerDetailsHeight+18;
+ const itemsY=itemsHeadingY+44;
+ const summaryY=itemsY+items.length*rowHeight+28;
+ const paymentY=summaryY+292;
+ const detailsY=paymentY+(usesQris?590:125);
+ const bottomY=detailsY+100;
+ canvas.height=bottomY+60;
+ context.fillStyle='#f1f5f0';
+ context.fillRect(0,0,width,canvas.height);
+ context.fillStyle='#fff';
+ context.fillRect(32,32,width-64,canvas.height-64);
+ context.fillStyle='#087516';
+ context.fillRect(32,32,width-64,250);
+
+ context.textAlign='left';
+ context.beginPath();
+ context.arc(138,157,78,0,Math.PI*2);
+ context.fillStyle='#fff';
+ context.fill();
+ context.drawImage(storeLogo,66,85,144,144);
+ context.fillStyle='#fff';
+ context.font='700 36px Arial';
+ context.fillText('TERAS SEMBAKO',238,112);
+ context.font='20px Arial';
+ context.fillText('INVOICE PESANAN',238,148);
+ context.font='14px Arial';
+ context.fillText(storeAddressLines[0],238,180);
+ context.fillText(storeAddressLines[1],238,202);
+ context.font='700 16px Arial';
+ context.fillText(`No. HP / WhatsApp: ${storePhoneDisplay}`,238,230);
+
+ context.textAlign='left';
+ context.fillStyle='#f1f7f0';
+ context.fillRect(62,294,width-124,48);
+ context.fillStyle='#315b35';
+ context.font='700 16px Arial';
+ context.fillText(`No. Struk: ${receiptNumber}`,padding,324);
+ context.textAlign='right';
+ context.font='16px Arial';
+ context.fillText(formatReceiptDate(receiptIssuedAt),width-padding,324);
+
+ context.textAlign='left';
+ context.fillStyle='#f5f8f4';
+ context.fillRect(62,customerDetailsY,width-124,customerDetailsHeight);
+ context.fillStyle='#315b35';
+ context.font='700 18px Arial';
+ context.fillText('DATA PELANGGAN',padding,customerDetailsY+28);
+ let customerDetailLineY=customerDetailsY+54;
+ customerDetails.forEach(detail=>{
+  context.textAlign='left';
+  context.fillStyle='#526252';
+  context.font='700 14px Arial';
+  context.fillText(detail.label,padding,customerDetailLineY);
+  context.fillStyle='#172319';
+  context.font='15px Arial';
+  detail.lines.forEach((line,index)=>{
+   context.fillText(line,padding+220,customerDetailLineY+index*21,width-2*padding-220);
+  });
+  customerDetailLineY+=Math.max(1,detail.lines.length)*21+8;
+ });
+
+ context.textAlign='left';
+ context.fillStyle='#edf6ec';
+ context.fillRect(62,itemsHeadingY,width-124,46);
+ context.fillStyle='#315b35';
+ context.font='700 18px Arial';
+ context.fillText('RINCIAN BARANG',padding,itemsHeadingY+30);
+
+ items.forEach((item,index)=>{
+  const y=itemsY+index*rowHeight+28;
+  const measure=getProductMeasure(item.product);
+  context.textAlign='left';
+  context.fillStyle='#172319';
+  context.font='700 20px Arial';
+  context.fillText(item.product.name,padding,y);
+  context.font='16px Arial';
+  context.fillText(`Qty ${item.quantity} × ${formatMeasureQuantity(measure.quantity)} ${measure.unit} · Harga ${formatRupiah(measure.price,2)}/${measure.unit}`,padding,y+26);
+  context.textAlign='right';
+  context.fillStyle='#087516';
+  context.font='700 18px Arial';
+  context.fillText(`Total ${formatRupiah(item.product.price*item.quantity)}`,width-padding,y+26);
+  context.strokeStyle='#e2eae1';
+  context.beginPath();
+  context.moveTo(62,y+40);
+  context.lineTo(width-62,y+40);
+  context.stroke();
+ });
+
+ context.textAlign='left';
+ context.fillStyle='#f5f8f4';
+ context.fillRect(62,summaryY,width-124,258);
+ context.fillStyle='#405342';
+ context.font='18px Arial';
+ context.fillText('Jenis barang',padding,summaryY+38);
+ context.textAlign='right';
+ context.fillText(`${items.length} produk`,width-padding,summaryY+38);
+ context.textAlign='left';
+ context.fillText('Total kuantitas',padding,summaryY+75);
+ context.textAlign='right';
+ context.fillText(`${itemCount} item`,width-padding,summaryY+75);
+ context.textAlign='left';
+ context.fillText('Subtotal pesanan',padding,summaryY+112);
+ context.textAlign='right';
+ context.fillText(formatRupiah(subtotal),width-padding,summaryY+112);
+ context.textAlign='left';
+ context.fillText('Metode pengiriman',padding,summaryY+149);
+ context.textAlign='right';
+ context.fillText(deliveryInfo.label,width-padding,summaryY+149);
+ context.textAlign='left';
+ context.fillText('Ongkos kirim',padding,summaryY+186);
+ context.textAlign='right';
+ context.fillText(deliveryFee===null
+  ?deliveryMethod==='store_delivery'?'Dikonfirmasi toko':'Belum dihitung'
+  :formatRupiah(deliveryFee),width-padding,summaryY+186);
+ context.strokeStyle='#cad8c8';
+ context.beginPath();
+ context.moveTo(padding,summaryY+205);
+ context.lineTo(width-padding,summaryY+205);
+ context.stroke();
+ context.textAlign='left';
+ context.fillStyle='#075d10';
+ context.font='700 24px Arial';
+ context.fillText(deliveryFee===null?'TOTAL SEMENTARA':'TOTAL BARANG + ONGKIR',padding,summaryY+240);
+ context.textAlign='right';
+ context.fillText(formatRupiah(total),width-padding,summaryY+240);
+
+ context.textAlign='left';
+ context.fillStyle='#172319';
+ context.font='700 22px Arial';
+ context.fillText('METODE PEMBAYARAN',padding,paymentY+28);
+ context.font='18px Arial';
+ context.fillText(paymentMethod==='qris'?'QRIS':'Konfirmasi melalui WhatsApp',padding,paymentY+60);
+ context.fillStyle='#687568';
+ context.font='15px Arial';
+ const deliveryNote=deliveryFee===null
+  ?'Ongkos kirim dikonfirmasi toko sebelum pembayaran.'
+  :deliveryMethod==='pickup'?'Pesanan diambil langsung di toko.':'Ongkir dihitung dengan tarif toko per km dan jarak rute.';
+ context.fillText(deliveryNote,padding,paymentY+86);
+
+ if(usesQris){
+  const cropSize=Math.min(qrisImage.naturalWidth*0.55,qrisImage.naturalHeight*0.39);
+  const sourceX=(qrisImage.naturalWidth-cropSize)/2;
+  const sourceY=qrisImage.naturalHeight*0.315;
+  const qrSize=440;
+  const qrX=(width-qrSize)/2;
+  try{
+   context.drawImage(qrisImage,sourceX,sourceY,cropSize,cropSize,qrX,paymentY+105,qrSize,qrSize);
+  }catch(error){
+   console.error('QRIS gagal dimasukkan ke invoice PNG:',error);
+   failInvoice('QRIS gagal dimasukkan ke invoice PNG.');
+   return;
+  }
+  context.textAlign='center';
+  context.fillStyle='#405342';
+  context.font='15px Arial';
+  context.fillText('Scan QRIS dan konfirmasi nominal pembayaran ke toko.',width/2,paymentY+570);
+ }
+
+ context.textAlign='center';
+ context.fillStyle='#405342';
+ context.font='15px Arial';
+ context.fillStyle='#075d10';
+ context.font='700 25px Arial';
+ context.fillText('Terima Kasih Atas Kunjungan Anda.',width/2,detailsY+60);
+
+ const invoiceFilename=`invoice-teras-sembako-${receiptNumber.toLowerCase()}.png`;
+ const downloadInvoice=blob=>{
+  const imageUrl=URL.createObjectURL(blob);
+  const downloadLink=document.createElement('a');
+  downloadLink.href=imageUrl;
+  downloadLink.download=invoiceFilename;
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  downloadLink.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(imageUrl),1000);
+ };
+ const whatsappMessage=[
+  `Halo Teras Sembako, saya mengirim invoice pesanan ${receiptNumber}.`,
+  `Nama: ${customerName||'-'}`,
+  `Total: ${formatRupiah(total)}${deliveryFee===null?' (belum termasuk ongkir)':''}`,
+  'Saya akan melampirkan invoice PNG pada chat ini.'
+ ].join('\n');
+
+ canvas.toBlob(async blob=>{
+  if(!blob){
+   failInvoice('Invoice PNG gagal dibuat. Silakan coba lagi.');
+   return;
+  }
+  if(shareViaWhatsApp&&canShareInvoice){
+   try{
+    const invoiceFile=new File([blob],invoiceFilename,{type:'image/png'});
+    await navigator.share({
+     files:[invoiceFile],
+     title:`Invoice ${receiptNumber} - Teras Sembako`,
+     text:whatsappMessage
+    });
+    status.textContent='Invoice siap dibagikan. Pilih WhatsApp dari menu berbagi.';
+   }catch(error){
+    if(error.name==='AbortError'){
+     status.textContent='Berbagi invoice dibatalkan. Anda dapat mencoba lagi atau mengunduh PNG.';
+    }else{
+     console.error('Invoice gagal dibagikan:',error);
+     downloadInvoice(blob);
+     status.textContent='Invoice gagal dibagikan langsung. PNG sudah diunduh untuk dilampirkan manual di WhatsApp.';
+    }
+   }finally{
+    restoreActionButtons();
+   }
+   return;
+  }
+
+  downloadInvoice(blob);
+  restoreActionButtons();
+  if(shareViaWhatsApp){
+   if(whatsappWindow&&!whatsappWindow.closed){
+    whatsappWindow.opener=null;
+    whatsappWindow.location.href=`https://wa.me/6281563991640?text=${encodeURIComponent(whatsappMessage)}`;
+    status.textContent='Invoice PNG diunduh. Lampirkan file tersebut di WhatsApp sebelum mengirim.';
+   }else{
+    status.textContent='Invoice PNG diunduh. Buka WhatsApp, lalu lampirkan file invoice sebelum mengirim.';
+   }
+  }else{
+   status.textContent='Invoice PNG berhasil diunduh.';
+  }
+ },'image/png');
+}
+
+function ubahJumlah(productIndex,perubahan){
+ const jumlahBerikutnya=(cart.get(productIndex)||0)+perubahan;
+ if(!Number.isSafeInteger(jumlahBerikutnya)||jumlahBerikutnya>1000){
+  document.getElementById('cartActionStatus').textContent='Jumlah maksimum per produk adalah 1.000.';
+  return false;
+ }
+ if(jumlahBerikutnya>0) cart.set(productIndex,jumlahBerikutnya);
+ else cart.delete(productIndex);
+ renderCart();
+ return true;
+}
+
+function completePendingFeaturedProductAction(){
+ if(!customerAuthenticated||!pendingFeaturedProductAction) return;
+ const action=pendingFeaturedProductAction;
+ pendingFeaturedProductAction=null;
+ if(authDialog.open)authDialog.close();
+ const added=ubahJumlah(action.productIndex,action.quantity);
+ if(added&&action.buyNow)cartDialog.showModal();
+}
+
+document.getElementById('productGrid').addEventListener('click',event=>{
+ const stepButton=event.target.closest('[data-quantity-step]');
+ if(stepButton){
+  const quantityInput=stepButton.closest('.quantity-stepper').querySelector('input');
+  const current=Number(quantityInput.value)||Number(quantityInput.min)||1;
+  const minimum=Number(quantityInput.min)||1;
+  const maximum=Number(quantityInput.max)||1000;
+  quantityInput.value=Math.min(maximum,Math.max(minimum,current+Number(stepButton.dataset.quantityStep)));
+  return;
+ }
+ const button=event.target.closest('.add-to-cart, .buy-now');
+ if(!button) return;
+ const productIndex=Number(button.dataset.productIndex);
+ const quantityInput=button.closest('.product').querySelector('[data-featured-quantity]');
+ const quantity=Number(quantityInput.value);
+ if(!quantityInput.reportValidity()||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000){
+  quantityInput.focus();
+  return;
+ }
+ const action={
+  productIndex,
+  quantity,
+  buyNow:button.classList.contains('buy-now')
+ };
+ if(!action.buyNow){
+  ubahJumlah(productIndex,quantity);
+  return;
+ }
+ if(!customerSessionReady){
+  pendingFeaturedProductAction=action;
+  if(!authDialog.open) authDialog.showModal();
+  setAuthPanel(registerPanel,'Memeriksa Akun','Mohon tunggu sebentar saat status akun diperiksa.');
+  showAuthNotice('Sedang memeriksa status akun...','pending');
+  customerSessionPromise.then(()=>{
+   if(customerAuthenticated){
+    completePendingFeaturedProductAction();
+   }else{
+    setAuthPanel(registerPanel,'Daftar Akun','Buat akun pelanggan sebelum memesan.');
+    showAuthNotice('Silakan daftar atau login sebelum membeli produk.','');
+   }
+  });
+  return;
+ }
+ if(!customerAuthenticated){
+  pendingFeaturedProductAction=action;
+  if(!authDialog.open) authDialog.showModal();
+  setAuthPanel(registerPanel,'Daftar Akun','Buat akun pelanggan sebelum memesan.');
+  showAuthNotice('Silakan daftar atau login sebelum membeli produk.','');
+  return;
+ }
+ const added=ubahJumlah(productIndex,quantity);
+ if(added)cartDialog.showModal();
+});
+
+const cartDialog=document.getElementById('cartDialog');
+document.getElementById('cartButton').addEventListener('click',()=>{
+ renderCart();
+ cartDialog.showModal();
+});
+document.getElementById('closeCart').addEventListener('click',()=>cartDialog.close());
+
+cartDialog.addEventListener('click',event=>{
+ if(event.target===cartDialog) cartDialog.close();
+});
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach(option=>{
+ option.addEventListener('change',()=>{
+  const paymentNote=document.getElementById('paymentNote');
+  paymentNote.textContent=option.value==='qris'
+   ?'Scan QRIS resmi sesuai nominal konfirmasi toko. Setelah pembayaran selesai, tandai konfirmasi di bawah sebelum mengirim pesanan. Situs tidak memproses atau memverifikasi pembayaran otomatis.'
+   :'Konfirmasi metode pembayaran kepada toko. Setelah pembayaran selesai, tandai konfirmasi di bawah sebelum mengirim pesanan ke WhatsApp.';
+  updateCartSummary();
+ });
+});
+document.getElementById('deliveryMethod').addEventListener('change',updateDeliveryForm);
+document.getElementById('deliveryDistance').addEventListener('input',updateCartSummary);
+document.getElementById('paymentConfirmed').addEventListener('change',()=>{
+ let subtotal=0;
+ cart.forEach((quantity,productIndex)=>{
+  subtotal+=products[productIndex].price*quantity;
+ });
+ updateOrderLink(subtotal);
+});
+document.getElementById('customerOrderForm').addEventListener('submit',event=>{
+ event.preventDefault();
+});
+const customerOrderFields=document.querySelectorAll('.customer-order-fields input, .customer-order-fields textarea, .customer-order-fields select');
+customerOrderFields.forEach(field=>{
+ field.addEventListener('input',()=>{
+  let subtotal=0;
+  cart.forEach((quantity,productIndex)=>{
+   subtotal+=products[productIndex].price*quantity;
+  });
+  updateOrderLink(subtotal);
+ });
+});
+function prepareCheckout(event){
+ if(cart.size===0){
+  event.preventDefault();
+  return false;
+ }
+ if(!customerAuthenticated||!currentCustomer){
+  event.preventDefault();
+  cartDialog.close();
+  authDialog.showModal();
+  setAuthPanel(registerPanel,'Daftar Akun','Login untuk menyimpan dan melihat riwayat pesanan.');
+  showAuthNotice('Silakan login kembali untuk melanjutkan checkout.','');
+  return false;
+ }
+ if(!document.getElementById('customerOrderForm').reportValidity()){
+  event.preventDefault();
+  return false;
+ }
+
+ try{
+  const saved=saveCustomerOrderHistory(createCustomerOrderHistoryEntry());
+  document.getElementById('cartActionStatus').textContent=saved
+   ?'Pesanan disimpan di riwayat pada perangkat ini.'
+   :'Riwayat pesanan ini diperbarui di perangkat.';
+  renderCustomerOrderHistory();
+ }catch(error){
+  console.error('Riwayat pesanan gagal disimpan:',error);
+  document.getElementById('cartActionStatus').textContent=`WhatsApp tetap dibuka, tetapi riwayat gagal disimpan: ${error.message}`;
+ }
+ return true;
+}
+document.getElementById('sendOrder').addEventListener('click',event=>{
+ prepareCheckout(event);
+});
+document.getElementById('shareReceiptWhatsApp').addEventListener('click',event=>{
+ if(!prepareCheckout(event))return;
+ downloadReceiptPng(true);
+});
+document.getElementById('downloadReceipt').addEventListener('click',()=>downloadReceiptPng());
+
+const accountButton=document.getElementById('accountButton');
+const authDialog=document.getElementById('authDialog');
+const authTitle=document.getElementById('authTitle');
+const authSubtitle=document.getElementById('authSubtitle');
+const authNotice=document.getElementById('authNotice');
+const registerPanel=document.getElementById('registerPanel');
+const loginPanel=document.getElementById('loginPanel');
+const accountPanel=document.getElementById('accountPanel');
+const registerForm=document.getElementById('registerForm');
+const loginForm=document.getElementById('loginForm');
+const loginIdentifier=document.getElementById('loginIdentifier');
+const registerPasswordInput=document.getElementById('registerPassword');
+const registerConfirmPasswordInput=document.getElementById('registerConfirmPassword');
+const customerAccountName=document.getElementById('customerAccountName');
+const customerAccountUsername=document.getElementById('customerAccountUsername');
+const customerAccountEmail=document.getElementById('customerAccountEmail');
+const customerAccountPhone=document.getElementById('customerAccountPhone');
+
+function getCustomerFullName(customer){
+ return customer.fullName||[customer.firstName,customer.lastName].filter(Boolean).join(' ').trim();
+}
+
+function importCatalogCartFromSession(){
+ if(new URLSearchParams(location.search).get('checkout')!=='produk') return false;
+ if(!storeCatalogReady){
+  pendingCatalogCartImport=true;
+  return false;
+ }
+ const status=document.getElementById('cartActionStatus');
+ let serialized;
+ try{
+  serialized=sessionStorage.getItem('teras-sembako-pending-product-cart');
+ }catch(error){
+  console.error('Keranjang dari halaman Produk gagal dibaca:',error);
+  status.textContent='Keranjang dari halaman Produk tidak dapat dibaca oleh browser.';
+  return false;
+ }
+ if(!serialized){
+  status.textContent='Keranjang dari halaman Produk kosong atau sudah kedaluwarsa.';
+  return false;
+ }
+
+ let entries;
+ try{
+  entries=JSON.parse(serialized);
+ }catch(error){
+  console.error('Data keranjang dari halaman Produk tidak valid:',error);
+  status.textContent='Data keranjang dari halaman Produk tidak valid. Silakan pilih ulang produk.';
+  return false;
+ }
+ if(!Array.isArray(entries)||entries.length===0){
+  status.textContent='Keranjang dari halaman Produk kosong atau tidak valid.';
+  return false;
+ }
+
+ const validatedItems=new Map();
+ for(const entry of entries){
+  const productIndex=Number(entry&&entry.productIndex);
+  const quantity=Number(entry&&entry.quantity);
+  if(!Number.isSafeInteger(productIndex)||productIndex<0||productIndex>=products.length
+   ||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000){
+   status.textContent='Isi keranjang tidak valid. Silakan pilih ulang produk.';
+   return false;
+  }
+  const nextQuantity=(validatedItems.get(productIndex)||0)+quantity;
+  if(nextQuantity>1000){
+   status.textContent='Jumlah produk pada keranjang melebihi batas maksimum.';
+   return false;
+  }
+  validatedItems.set(productIndex,nextQuantity);
+ }
+
+ try{
+  sessionStorage.removeItem('teras-sembako-pending-product-cart');
+ }catch(error){
+  console.error('Data keranjang sementara tidak dapat dibersihkan:',error);
+  status.textContent='Keranjang tidak dapat diteruskan dengan aman. Silakan coba kembali.';
+  return false;
+ }
+ validatedItems.forEach((quantity,productIndex)=>{
+  cart.set(productIndex,(cart.get(productIndex)||0)+quantity);
+ });
+ renderCart();
+ if(authDialog.open)authDialog.close();
+ cartDialog.showModal();
+ const cleanUrl=new URL(location.href);
+ cleanUrl.searchParams.delete('checkout');
+ history.replaceState(null,'',`${cleanUrl.pathname}${cleanUrl.hash}`);
+ return true;
+}
+
+function updateTestimonialFormState(){
+ const isAuthenticated=customerAuthenticated&&Boolean(currentCustomer);
+ const fields=document.getElementById('testimonialFields');
+ fields.disabled=!isAuthenticated;
+ document.getElementById('testimonialLoginPrompt').hidden=isAuthenticated;
+ document.getElementById('testimonialLoginButton').hidden=isAuthenticated;
+ document.getElementById('testimonialCustomerName').value=isAuthenticated?getCustomerFullName(currentCustomer):'';
+ document.getElementById('testimonialCustomerPhone').value=isAuthenticated
+  ?currentCustomer.phone||'Nomor HP belum terdaftar'
+  :'';
+}
+
+function updateAccountButton(customer){
+ currentCustomer=customer;
+ const fullName=getCustomerFullName(customer);
+ accountButton.textContent=`👤 ${fullName}`;
+ accountButton.title=fullName;
+ accountButton.setAttribute('aria-label',`Akun pelanggan ${fullName}`);
+ renderCustomerOrderHistory();
+ updateTestimonialFormState();
+}
+
+function setAuthPanel(panel,title,subtitle){
+ [registerPanel,loginPanel,accountPanel].forEach(section=>{section.hidden=section!==panel;});
+ authDialog.classList.toggle('auth-dialog-profile',panel===accountPanel);
+ authTitle.textContent=title;
+ authSubtitle.textContent=subtitle;
+}
+
+function showAuthNotice(message,state=''){
+ authNotice.textContent=message;
+ authNotice.dataset.state=state;
+ authNotice.hidden=!message;
+}
+
+function validateRegisterPasswordConfirmation(){
+ registerConfirmPasswordInput.setCustomValidity(
+  registerConfirmPasswordInput.value&&registerConfirmPasswordInput.value!==registerPasswordInput.value
+   ?'Password dan ulangi password harus sama.'
+   :''
+ );
+}
+
+registerPasswordInput.addEventListener('input',validateRegisterPasswordConfirmation);
+registerConfirmPasswordInput.addEventListener('input',validateRegisterPasswordConfirmation);
+
+function getCustomerOrderHistoryKey(){
+ if(!currentCustomer) throw new Error('Login untuk melihat riwayat pesanan.');
+ const identity=currentCustomer.username||currentCustomer.email||currentCustomer.phone;
+ if(!identity) throw new Error('Identitas akun tidak tersedia untuk menyimpan riwayat pesanan.');
+ return `teras-sembako-order-history-${encodeURIComponent(identity.toLowerCase())}`;
+}
+
+function readCustomerOrderHistory(){
+ const key=getCustomerOrderHistoryKey();
+ let serialized;
+ try{
+  serialized=window.localStorage.getItem(key);
+ }catch(error){
+  throw new Error('Riwayat pesanan tidak dapat dibaca dari penyimpanan browser.');
+ }
+ if(!serialized) return [];
+
+ let orders;
+ try{
+  orders=JSON.parse(serialized);
+ }catch(error){
+  throw new Error('Data riwayat pesanan di browser tidak valid.');
+ }
+ if(!Array.isArray(orders)||!orders.every(order=>order&&typeof order.receiptNumber==='string'&&Array.isArray(order.items))){
+  throw new Error('Format riwayat pesanan di browser tidak valid.');
+ }
+ return orders;
+}
+
+const customerOrderStatuses={
+ belum_bayar:'Belum Bayar',
+ dikemas:'Dikemas',
+ dikirim:'Dikirim',
+ selesai:'Selesai',
+ pengembalian:'Pengembalian',
+ dibatalkan:'Dibatalkan'
+};
+
+function getCustomerOrderStatus(order){
+ const status=String(order.status||'').trim().toLowerCase().replace(/[\s-]+/g,'_');
+ if(Object.prototype.hasOwnProperty.call(customerOrderStatuses,status))return status;
+ if(status.includes('batal')||status.includes('cancel'))return 'dibatalkan';
+ if(status.includes('pengembalian')||status.includes('return'))return 'pengembalian';
+ if(status.includes('selesai')||status.includes('complete'))return 'selesai';
+ if(status.includes('dikirim')||status.includes('shipping'))return 'dikirim';
+ if(status.includes('dikemas')||status.includes('packing')||status.includes('whatsapp'))return 'dikemas';
+ return order.paymentConfirmed?'dikemas':'belum_bayar';
+}
+
+function renderCustomerOrderCard(order){
+ const card=document.createElement('article');
+ const orderStatus=getCustomerOrderStatus(order);
+ card.className='order-history-card';
+ card.dataset.receiptNumber=order.receiptNumber;
+
+ const headingRow=document.createElement('div');
+ headingRow.className='order-history-card-heading';
+ const heading=document.createElement('strong');
+ const date=new Date(order.createdAt);
+ const dateLabel=Number.isNaN(date.getTime())?'-':formatReceiptDate(date);
+ heading.textContent=`${order.receiptNumber} · ${dateLabel}`;
+ const state=document.createElement('span');
+ state.className='order-status-badge';
+ state.dataset.status=orderStatus;
+ state.textContent=customerOrderStatuses[orderStatus];
+ headingRow.append(heading,state);
+
+ const delivery=document.createElement('p');
+ const method=deliveryMethods[order.deliveryMethod]||deliveryMethods.store_delivery;
+ const feeLabel=order.deliveryFee===null?'Dikonfirmasi toko/aplikasi':formatRupiah(Number(order.deliveryFee)||0);
+ delivery.textContent=`Pengiriman: ${method.label} · Ongkir: ${feeLabel}`;
+ const destination=document.createElement('p');
+ destination.textContent=`Tujuan: ${order.address||'Ambil di toko'}`;
+ const payment=document.createElement('p');
+ const paymentMethodLabel=order.paymentMethod==='qris'?'QRIS':'Metode lain';
+ payment.textContent=`Pembayaran: ${paymentMethodLabel} · ${order.paymentConfirmed?'Dikonfirmasi pelanggan':'Belum dikonfirmasi'} · Total: ${formatRupiah(Number(order.total)||0)}`;
+ const items=document.createElement('ul');
+ items.className='order-history-items';
+ order.items.forEach(item=>{
+  const line=document.createElement('li');
+  line.textContent=`${item.name} — Qty ${item.quantity} × ${formatMeasureQuantity(item.unitQuantity)} ${item.unit}; ${formatRupiah(item.lineTotal)}`;
+  items.appendChild(line);
+ });
+ card.append(headingRow,delivery,destination,payment,items);
+
+ const rating=Number(order.rating);
+ if(orderStatus==='selesai'){
+  const ratingPanel=document.createElement('div');
+  ratingPanel.className='order-rating';
+  if(Number.isInteger(rating)&&rating>=1&&rating<=5){
+   const label=document.createElement('span');
+   label.className='order-rating-label';
+   label.textContent=`Penilaian Anda: ${'★'.repeat(rating)}${'☆'.repeat(5-rating)}`;
+   ratingPanel.appendChild(label);
+  }else{
+   const label=document.createElement('span');
+   label.className='order-rating-label';
+   label.textContent='Beri penilaian untuk pesanan ini';
+   const stars=document.createElement('div');
+   stars.className='order-rating-stars';
+   stars.dataset.selectedRating='0';
+   for(let value=1;value<=5;value+=1){
+    const star=document.createElement('button');
+    star.type='button';
+    star.className='order-rating-star';
+    star.dataset.ratingValue=String(value);
+    star.setAttribute('aria-label',`${value} dari 5 bintang`);
+    star.setAttribute('aria-pressed','false');
+    star.textContent='☆';
+    stars.appendChild(star);
+   }
+   const submit=document.createElement('button');
+   submit.type='button';
+   submit.className='order-rating-submit';
+   submit.disabled=true;
+   submit.textContent='Kirim penilaian';
+   ratingPanel.append(label,stars,submit);
+  }
+  card.appendChild(ratingPanel);
+ }
+ return card;
+}
+
+function renderCustomerOrderList(list,orders,emptyMessage){
+ list.replaceChildren();
+ if(orders.length===0){
+  const empty=document.createElement('p');
+  empty.className='order-history-empty';
+  empty.textContent=emptyMessage;
+  list.appendChild(empty);
+  return;
+ }
+ orders.slice(0,20).forEach(order=>list.appendChild(renderCustomerOrderCard(order)));
+}
+
+function renderCustomerOrderHistory(){
+ const section=document.getElementById('customerOrderHistory');
+ const status=document.getElementById('customerOrderHistoryStatus');
+ const historyList=document.getElementById('customerOrderHistoryList');
+ const activeList=document.getElementById('customerActiveOrderList');
+ if(!section||!status||!historyList||!activeList) return;
+ section.hidden=!currentCustomer;
+ status.textContent='';
+ historyList.replaceChildren();
+ activeList.replaceChildren();
+ if(!currentCustomer) return;
+ section.querySelectorAll('[data-dashboard-tab]').forEach(tab=>{
+  tab.setAttribute('aria-selected',String(tab.dataset.dashboardTab===customerOrdersView));
+ });
+ document.getElementById('customerActiveOrdersView').hidden=customerOrdersView!=='active';
+ document.getElementById('customerOrderHistoryView').hidden=customerOrdersView!=='history';
+
+ let orders;
+ try{
+  orders=readCustomerOrderHistory();
+ }catch(error){
+  console.error('Riwayat pesanan gagal dibaca:',error);
+  status.textContent=error.message;
+  renderCustomerOrderList(activeList,[],'Riwayat pesanan tidak dapat dimuat.');
+  renderCustomerOrderList(historyList,[],'Riwayat pesanan tidak dapat dimuat.');
+  return;
+ }
+
+ const getStatusCount=filter=>orders.filter(order=>getCustomerOrderStatus(order)===filter).length;
+ const activeOrders=orders.filter(order=>['belum_bayar','dikemas','dikirim'].includes(getCustomerOrderStatus(order)));
+ const ordersNeedingRating=orders.filter(order=>getCustomerOrderStatus(order)==='selesai'&&!(Number(order.rating)>=1&&Number(order.rating)<=5));
+ const counts={
+  aktif:activeOrders.length,
+  belum_bayar:getStatusCount('belum_bayar'),
+  dikemas:getStatusCount('dikemas'),
+  dikirim:getStatusCount('dikirim'),
+  beri_penilaian:ordersNeedingRating.length
+ };
+ section.querySelectorAll('[data-order-count]').forEach(counter=>{
+  counter.textContent=String(counts[counter.dataset.orderCount]||0);
+ });
+ section.querySelectorAll('[data-order-group="active"]').forEach(button=>{
+  button.setAttribute('aria-pressed',String(button.dataset.orderFilter===activeOrderFilter));
+ });
+ section.querySelectorAll('[data-order-group="history"]').forEach(button=>{
+  button.setAttribute('aria-pressed',String(button.dataset.orderFilter===historyOrderFilter));
+ });
+
+ const visibleActiveOrders=activeOrderFilter==='aktif'?activeOrders
+  :activeOrderFilter==='beri_penilaian'?ordersNeedingRating
+   :orders.filter(order=>getCustomerOrderStatus(order)===activeOrderFilter);
+ renderCustomerOrderList(activeList,visibleActiveOrders,
+  orders.length?'Tidak ada pesanan pada status ini.':'Pesanan akan muncul di sini setelah checkout dikirim melalui WhatsApp.');
+ const visibleHistoryOrders=historyOrderFilter==='semua'?orders
+  :orders.filter(order=>getCustomerOrderStatus(order)===historyOrderFilter);
+ renderCustomerOrderList(historyList,visibleHistoryOrders,
+  orders.length?'Tidak ada riwayat pesanan pada status ini.':'Belum ada riwayat pesanan di perangkat ini.');
+ status.textContent=`Menampilkan ${Math.min(visibleHistoryOrders.length,20)} dari ${orders.length} pesanan tersimpan di perangkat ini.`;
+}
+
+function saveCustomerOrderHistory(order){
+ const key=getCustomerOrderHistoryKey();
+ const orders=readCustomerOrderHistory();
+ const existingOrderIndex=orders.findIndex(savedOrder=>savedOrder.receiptNumber===order.receiptNumber);
+ const isNewOrder=existingOrderIndex<0;
+ if(existingOrderIndex>=0) orders.splice(existingOrderIndex,1);
+ orders.unshift(order);
+ try{
+  window.localStorage.setItem(key,JSON.stringify(orders.slice(0,20)));
+ }catch(error){
+  throw new Error('Riwayat pesanan gagal disimpan di browser perangkat ini.');
+ }
+ return isNewOrder;
+}
+
+function saveCustomerOrderRating(receipt,score){
+ if(!Number.isInteger(score)||score<1||score>5)throw new Error('Pilih penilaian dari 1 sampai 5 bintang.');
+ const key=getCustomerOrderHistoryKey();
+ const orders=readCustomerOrderHistory();
+ const order=orders.find(savedOrder=>savedOrder.receiptNumber===receipt);
+ if(!order||getCustomerOrderStatus(order)!=='selesai')throw new Error('Penilaian hanya tersedia untuk pesanan yang selesai.');
+ order.rating=score;
+ order.ratedAt=new Date().toISOString();
+ try{
+  window.localStorage.setItem(key,JSON.stringify(orders.slice(0,20)));
+ }catch(error){
+  throw new Error('Penilaian gagal disimpan di browser perangkat ini.');
+ }
+}
+
+function createCustomerOrderHistoryEntry(){
+ const deliveryMethod=getDeliveryMethod();
+ const deliveryFee=getDeliveryFee();
+ const paymentConfirmed=document.getElementById('paymentConfirmed').checked;
+ let subtotal=0;
+ const items=Array.from(cart,([productIndex,quantity])=>{
+  const product=products[productIndex];
+  const measure=getProductMeasure(product);
+  const lineTotal=product.price*quantity;
+  subtotal+=lineTotal;
+  return {
+   name:product.name,
+   quantity,
+   unitQuantity:measure.quantity,
+   unit:measure.unit,
+   lineTotal
+  };
+ });
+ return {
+  receiptNumber,
+  createdAt:new Date().toISOString(),
+  status:paymentConfirmed?'dikemas':'belum_bayar',
+  paymentConfirmed,
+  deliveryMethod,
+  deliveryFee,
+  deliveryDistance:deliveryMethods[deliveryMethod].url
+   ?Number(document.getElementById('deliveryDistance').value)
+   :null,
+  deliveryRatePerKm:deliveryMethods[deliveryMethod].ratePerKm||null,
+  paymentMethod:document.querySelector('input[name="paymentMethod"]:checked').value,
+  address:deliveryMethod==='pickup'?'':document.getElementById('orderCustomerAddress').value.trim(),
+  subtotal,
+  total:subtotal+(deliveryFee===null?0:deliveryFee),
+  items
+ };
+}
+
+document.getElementById('customerOrderHistory').addEventListener('click',event=>{
+ const dashboardTab=event.target.closest('[data-dashboard-tab]');
+ if(dashboardTab){
+  customerOrdersView=dashboardTab.dataset.dashboardTab;
+  renderCustomerOrderHistory();
+  return;
+ }
+ const filterButton=event.target.closest('[data-order-group]');
+ if(filterButton){
+  if(filterButton.dataset.orderGroup==='active')activeOrderFilter=filterButton.dataset.orderFilter;
+  else historyOrderFilter=filterButton.dataset.orderFilter;
+  renderCustomerOrderHistory();
+  return;
+ }
+ const starButton=event.target.closest('.order-rating-star');
+ if(starButton){
+  const stars=starButton.closest('.order-rating-stars');
+  const selectedRating=Number(starButton.dataset.ratingValue);
+  stars.dataset.selectedRating=String(selectedRating);
+  stars.querySelectorAll('.order-rating-star').forEach(star=>{
+   const selected=Number(star.dataset.ratingValue)<=selectedRating;
+   star.textContent=selected?'★':'☆';
+   star.setAttribute('aria-pressed',String(selected));
+  });
+  starButton.closest('.order-rating').querySelector('.order-rating-submit').disabled=false;
+  return;
+ }
+ const submitButton=event.target.closest('.order-rating-submit');
+ if(!submitButton)return;
+ const card=submitButton.closest('.order-history-card');
+ const selectedRating=Number(card.querySelector('.order-rating-stars').dataset.selectedRating);
+ try{
+  saveCustomerOrderRating(card.dataset.receiptNumber,selectedRating);
+  renderCustomerOrderHistory();
+  document.getElementById('customerOrderHistoryStatus').textContent='Terima kasih, penilaian bintang Anda berhasil disimpan.';
+ }catch(error){
+  console.error('Penilaian pesanan gagal disimpan:',error);
+  document.getElementById('customerOrderHistoryStatus').textContent=error.message;
+ }
+});
+document.getElementById('customerOrderHistory').addEventListener('keydown',event=>{
+ const tab=event.target.closest('[data-dashboard-tab]');
+ if(!tab)return;
+ const tabs=[...document.querySelectorAll('[data-dashboard-tab]')];
+ const index=tabs.indexOf(tab);
+ const nextIndex=event.key==='ArrowRight'?(index+1)%tabs.length
+  :event.key==='ArrowLeft'?(index-1+tabs.length)%tabs.length
+   :event.key==='Home'?0
+    :event.key==='End'?tabs.length-1
+     :-1;
+ if(nextIndex<0)return;
+ event.preventDefault();
+ tabs[nextIndex].focus();
+ tabs[nextIndex].click();
+});
+
+function showCustomerAccount(customer,message){
+ customerAuthRevision+=1;
+ customerAuthenticated=true;
+ const fullName=getCustomerFullName(customer);
+ setAuthPanel(accountPanel,'Profil Pelanggan','Detail akun dan status pesanan Anda.');
+ customerAccountName.textContent=fullName;
+ customerAccountUsername.textContent=customer.username||'-';
+ customerAccountEmail.textContent=customer.email||'-';
+ customerAccountPhone.textContent=customer.phone||'-';
+ updateAccountButton(customer);
+ updateProductActionLabels();
+ showAuthNotice(message,'success');
+ completePendingFeaturedProductAction();
+ if(new URLSearchParams(location.search).get('checkout')==='produk'){
+  importCatalogCartFromSession();
+ }
+}
+
+function openCustomerProfile(customer){
+ const fullName=getCustomerFullName(customer);
+ customerAuthenticated=true;
+ setAuthPanel(accountPanel,'Profil Pelanggan','Detail akun dan status pesanan Anda.');
+ customerAccountName.textContent=fullName;
+ customerAccountUsername.textContent=customer.username||'-';
+ customerAccountEmail.textContent=customer.email||'-';
+ customerAccountPhone.textContent=customer.phone||'-';
+ updateAccountButton(customer);
+ updateProductActionLabels();
+ showAuthNotice('');
+ if(!authDialog.open)authDialog.showModal();
+}
+
+async function requestCustomerApi(endpoint,body){
+ let response;
+ try{
+  response=await fetch(endpoint,{
+   method:body?'POST':'GET',
+   credentials:'same-origin',
+   headers:body?{'Content-Type':'application/json'}:undefined,
+   body:body?JSON.stringify(body):undefined
+  });
+ }catch(error){
+  throw new Error('Server akun tidak dapat dihubungi. Jalankan website melalui server Node.js.');
+ }
+ let result;
+ try{
+  result=await response.json();
+ }catch(error){
+  throw new Error('Respons server akun tidak valid. Pastikan server website berjalan.');
+ }
+ if(!response.ok) throw new Error(result.error||'Permintaan akun gagal.');
+ return result;
+}
+
+function renderCustomerTestimonials(testimonials){
+ const list=document.getElementById('customerTestimonialList');
+ list.replaceChildren();
+ testimonials.forEach(testimonial=>{
+  const card=document.createElement('article');
+  card.className='customer-testimonial-card';
+  const header=document.createElement('div');
+  header.className='customer-testimonial-card-header';
+  const name=document.createElement('strong');
+  name.textContent=testimonial.name;
+  const rating=document.createElement('span');
+  rating.className='customer-testimonial-card-rating';
+  rating.textContent=`${'★'.repeat(testimonial.rating)}${'☆'.repeat(5-testimonial.rating)}`;
+  const message=document.createElement('p');
+  message.textContent=testimonial.message;
+  const date=document.createElement('time');
+  date.dateTime=testimonial.createdAt;
+  date.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date(testimonial.createdAt));
+  header.append(name,rating);
+  card.append(header,message,date);
+  list.append(card);
+ });
+}
+
+async function loadCustomerTestimonials(){
+ const status=document.getElementById('testimonialFeedStatus');
+ status.textContent='Memuat testimoni pelanggan...';
+ try{
+  const result=await requestCustomerApi('/api/testimonials');
+  if(!Array.isArray(result.testimonials))throw new Error('Data testimoni dari server tidak valid.');
+  renderCustomerTestimonials(result.testimonials);
+  status.textContent=result.testimonials.length?'':'Belum ada testimoni pelanggan.';
+ }catch(error){
+  console.error('Testimoni pelanggan gagal dimuat:',error);
+  status.textContent=`Testimoni tidak dapat dimuat: ${error.message}`;
+ }
+}
+
+loadCustomerTestimonials();
+
+const initialCustomerAuthRevision=customerAuthRevision;
+customerSessionPromise=requestCustomerApi('/api/customer/session').then(result=>{
+ if(customerAuthRevision!==initialCustomerAuthRevision) return;
+ customerAuthenticated=Boolean(result.authenticated);
+ if(result.authenticated) updateAccountButton(result.customer);
+}).catch(error=>{
+ customerAuthenticated=false;
+ console.error('Sesi akun pelanggan gagal dipulihkan:',error);
+}).finally(()=>{
+ customerSessionReady=true;
+ updateProductActionLabels();
+ updateTestimonialFormState();
+ completePendingFeaturedProductAction();
+ if(new URLSearchParams(location.search).get('checkout')==='produk'){
+  if(customerAuthenticated&&currentCustomer){
+   importCatalogCartFromSession();
+  }else{
+   authDialog.showModal();
+   setAuthPanel(registerPanel,'Login Diperlukan','Masuk ke akun pelanggan untuk melanjutkan checkout.');
+   showAuthNotice('Silakan login atau daftar kembali. Keranjang produk Anda akan dibuka setelah berhasil masuk.','');
+  }
+ }
+ if(location.hash==='#profil'){
+  if(customerAuthenticated&&currentCustomer)openCustomerProfile(currentCustomer);
+  else{
+   authDialog.showModal();
+   setAuthPanel(loginPanel,'Login Pelanggan','Masuk untuk melihat profil dan riwayat pesanan Anda.');
+   showAuthNotice('Silakan login untuk membuka profil pelanggan.','');
+  }
+ }
+});
+
+document.getElementById('closeAuthDialog').addEventListener('click',()=>authDialog.close());
+authDialog.addEventListener('click',event=>{
+ if(event.target===authDialog) authDialog.close();
+});
+accountButton.addEventListener('click',async()=>{
+ authDialog.showModal();
+ setAuthPanel(registerPanel,'Daftar Akun','Buat akun pelanggan sebelum masuk.');
+ showAuthNotice('');
+ accountButton.disabled=true;
+ const authRevision=customerAuthRevision;
+ try{
+  const result=await requestCustomerApi('/api/customer/session');
+  if(customerAuthRevision!==authRevision) return;
+  customerAuthenticated=Boolean(result.authenticated);
+  customerAuthRevision+=1;
+  if(result.authenticated) showCustomerAccount(result.customer,'');
+  else{
+   currentCustomer=null;
+   renderCustomerOrderHistory();
+   updateProductActionLabels();
+   updateTestimonialFormState();
+  }
+ }catch(error){
+  showAuthNotice(error.message,'error');
+ }finally{
+  accountButton.disabled=false;
+ }
+});
+document.getElementById('customerOrdersButton').addEventListener('click',async event=>{
+ const button=event.currentTarget;
+ button.disabled=true;
+ try{
+  if(!customerSessionReady)await customerSessionPromise;
+  if(customerAuthenticated&&currentCustomer){
+   openCustomerProfile(currentCustomer);
+  }else{
+   authDialog.showModal();
+   setAuthPanel(loginPanel,'Login Pelanggan','Masuk untuk melihat pesanan dan riwayat pembelian Anda.');
+   showAuthNotice('Silakan login untuk membuka Pesanan Saya.','');
+   loginIdentifier.focus();
+  }
+ }finally{
+  button.disabled=false;
+ }
+});
+document.getElementById('testimonialLoginButton').addEventListener('click',()=>accountButton.click());
+document.getElementById('testimonialForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const status=document.getElementById('testimonialSubmitStatus');
+ if(!customerAuthenticated||!currentCustomer){
+  status.textContent='Login atau daftar akun untuk mengirim testimoni.';
+  accountButton.click();
+  return;
+ }
+ if(!form.reportValidity())return;
+ const formData=new FormData(form);
+ const submitButton=document.getElementById('testimonialSubmit');
+ submitButton.disabled=true;
+ status.textContent='Mengirim testimoni...';
+ try{
+  await requestCustomerApi('/api/testimonials',{
+   rating:Number(formData.get('rating')),
+   message:document.getElementById('testimonialMessage').value.trim()
+  });
+  form.reset();
+  updateTestimonialFormState();
+  status.textContent='Terima kasih. Testimoni Anda sudah ditampilkan.';
+  await loadCustomerTestimonials();
+ }catch(error){
+  console.error('Testimoni pelanggan gagal dikirim:',error);
+  status.textContent=error.message;
+ }finally{
+  submitButton.disabled=false;
+ }
+});
+document.getElementById('showLoginPanel').addEventListener('click',()=>{
+ setAuthPanel(loginPanel,'Login Pelanggan','Masuk dengan username, email, atau nomor HP dan password Anda.');
+ showAuthNotice('');
+ loginIdentifier.focus();
+});
+document.getElementById('showRegisterPanel').addEventListener('click',()=>{
+ setAuthPanel(registerPanel,'Daftar Akun','Buat akun pelanggan sebelum masuk.');
+ showAuthNotice('');
+ document.getElementById('registerFullName').focus();
+});
+
+registerForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!registerForm.reportValidity())return;
+ const submitButton=registerForm.querySelector('button[type="submit"]');
+ const accountDetails=Object.fromEntries(new FormData(registerForm));
+ if(accountDetails.password!==accountDetails.confirmPassword){
+  showAuthNotice('Password dan ulangi password harus sama.','error');
+  return;
+ }
+ delete accountDetails.confirmPassword;
+ if(!accountDetails.email.trim()&&!accountDetails.phone.trim()){
+  showAuthNotice('Masukkan email atau nomor HP untuk membuat akun.','error');
+  return;
+ }
+ submitButton.disabled=true;
+ showAuthNotice('Menyimpan pendaftaran...','pending');
+ try{
+  const result=await requestCustomerApi('/api/customer/register',accountDetails);
+  registerForm.reset();
+  showCustomerAccount(result.customer,'');
+ }catch(error){
+  showAuthNotice(error.message,'error');
+ }finally{
+  submitButton.disabled=false;
+ }
+});
+
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const submitButton=loginForm.querySelector('button[type="submit"]');
+ const credentials=Object.fromEntries(new FormData(loginForm));
+ submitButton.disabled=true;
+ showAuthNotice('Memeriksa akun...','pending');
+ try{
+  const result=await requestCustomerApi('/api/customer/login',credentials);
+  loginForm.reset();
+  showCustomerAccount(result.customer,'');
+ }catch(error){
+  showAuthNotice(error.message,'error');
+ }finally{
+  submitButton.disabled=false;
+ }
+});
+
+document.getElementById('logoutButton').addEventListener('click',async event=>{
+ const button=event.currentTarget;
+ button.disabled=true;
+ try{
+  await requestCustomerApi('/api/customer/logout',{});
+   customerAuthRevision+=1;
+   customerAuthenticated=false;
+   currentCustomer=null;
+   renderCustomerOrderHistory();
+   updateProductActionLabels();
+   updateTestimonialFormState();
+   accountButton.textContent='👤 Register';
+  accountButton.title='';
+  accountButton.setAttribute('aria-label','Buka form pendaftaran dan login pelanggan');
+  setAuthPanel(registerPanel,'Daftar Akun','Buat akun pelanggan sebelum masuk.');
+  showAuthNotice('Anda berhasil keluar dari akun.','success');
+ }catch(error){
+  showAuthNotice(error.message,'error');
+ }finally{
+  button.disabled=false;
+ }
+});
+
+function cariProduk(){
+ const q=document.getElementById('search').value.toLowerCase();
+ renderProducts(products.filter(p=>p.name.toLowerCase().includes(q)));
+ document.getElementById('produk').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')cariProduk()});
+const mobileMenuButton=document.getElementById('mobileMenuButton');
+const primaryNav=document.getElementById('primaryNav');
+mobileMenuButton.addEventListener('click',()=>{
+ const isOpen=mobileMenuButton.getAttribute('aria-expanded')==='true';
+ mobileMenuButton.setAttribute('aria-expanded',String(!isOpen));
+ mobileMenuButton.setAttribute('aria-label',isOpen?'Buka menu':'Tutup menu');
+ primaryNav.classList.toggle('show',!isOpen);
+});
+primaryNav.addEventListener('click',event=>{
+ if(!event.target.closest('a')) return;
+ primaryNav.classList.remove('show');
+ mobileMenuButton.setAttribute('aria-expanded','false');
+ mobileMenuButton.setAttribute('aria-label','Buka menu');
+});
+renderProducts();
+updateDeliveryForm();
+renderCart();
+async function refreshStoreCatalog(){
+ try{
+  const response=await fetch('/api/catalog',{cache:'no-store'});
+  if(!response.ok)throw new Error(`Katalog gagal dimuat (HTTP ${response.status}).`);
+  const data=await response.json();
+  if(!Array.isArray(data.products)||!data.promotion)throw new Error('Data katalog dari server tidak valid.');
+  const validProducts=data.products.filter(product=>product&&typeof product.name==='string'&&typeof product.unit==='string'&&Number.isSafeInteger(product.price)&&product.price>0&&typeof product.img==='string').map(product=>({...product,stock:Number.isSafeInteger(product.stock)&&product.stock>=0?product.stock:0}));
+  if(validProducts.length!==data.products.length)throw new Error('Sebagian data produk dari server tidak valid.');
+  products.splice(0,products.length,...validProducts);
+  renderProducts();
+  document.getElementById('storePromotionImage').src=data.promotion.img;
+  document.getElementById('storePromotionImage').alt=data.promotion.title||'Promo spesial';
+  document.getElementById('storePromotionTitle').textContent=data.promotion.title||'Promo spesial';
+  document.getElementById('storePromotionCaption').textContent=data.promotion.caption||'';
+ }catch(error){
+  console.error('Katalog toko gagal diperbarui:',error);
+ }finally{
+  storeCatalogReady=true;
+  if(pendingCatalogCartImport){
+   pendingCatalogCartImport=false;
+   importCatalogCartFromSession();
+  }
+ }
+}
+refreshStoreCatalog();
+</script>
+<script src="chat-client.js" defer></script>
+<script src="js/clock.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Toko | Teras Sembako</title>
+  <link rel="stylesheet" href="css/admin-content.css">
+</head>
+<body class="content-admin">
+  <main class="admin-app">
+    <section class="login-view" id="loginView" hidden>
+      <a class="brand-lockup" href="/" aria-label="Teras Sembako">
+        <span class="brand-mark">TS</span>
+        <span><strong>Teras Sembako</strong><small>Panel pengelolaan toko</small></span>
+      </a>
+      <form class="login-card" id="loginForm">
+        <span class="eyebrow">AREA ADMIN</span>
+        <h1>Selamat datang</h1>
+        <p>Masuk untuk mengelola produk dan promosi toko.</p>
+        <label for="adminPassword">Password admin</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary button-wide" type="submit">Masuk ke dashboard</button>
+        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="dashboard-view" id="dashboardView" hidden>
+      <aside class="sidebar">
+        <a class="brand-lockup" href="/" aria-label="Teras Sembako">
+          <span class="brand-mark">TS</span>
+          <span><strong>Teras Sembako</strong><small>Admin toko</small></span>
+        </a>
+        <span class="sidebar-label">MENU UTAMA</span>
+        <nav class="side-nav" aria-label="Menu admin">
+          <button class="nav-item is-active" type="button" data-view="overview"><span>▦</span> Ringkasan</button>
+          <button class="nav-item" type="button" data-view="products"><span>▤</span> Produk <span class="nav-count" id="productCount">0</span></button>
+          <button class="nav-item" type="button" data-view="promotion"><span>✦</span> Promosi</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <a class="store-link" href="/" target="_blank" rel="noopener noreferrer"><span>↗</span> Lihat website toko</a>
+          <p>Kelola konten toko dengan mudah.</p>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        
+          <div class="mobile-brand"><span class="brand-mark">TS</span><strong>Teras Sembako</strong></div>
+          <div class="topbar-spacer"></div>
+          <span class="admin-chip"><span class="online-dot"></span> Admin</span>
+          <button class="button button-outline" id="logoutButton" type="button">Keluar</button>
+        </header>
+
+        <main class="page-content">
+          <div class="global-message" id="globalMessage" role="status" aria-live="polite" hidden></div>
+
+          <section class="admin-view is-visible" id="overviewView">
+            <div class="page-heading">
+              <div><span class="eyebrow">DASHBOARD</span><h1>Ringkasan toko</h1><p>Kelola konten yang tampil di website Teras Sembako.</p></div>
+            </div>
+            <div class="summary-grid">
+              <article class="summary-card"><span class="summary-icon green">▤</span><div><span>Total produk</span><strong id="summaryProductCount">0</strong></div></article>
+              <article class="summary-card"><span class="summary-icon stock-icon">◉</span><div><span>Total stok</span><strong id="summaryStockCount">0</strong></div></article>
+              <article class="summary-card"><span class="summary-icon amber">✦</span><div><span>Promosi aktif</span><strong id="summaryPromotion">Siap diperbarui</strong></div></article>
+            </div>
+            <div class="welcome-card">
+              <div class="welcome-copy"><span class="eyebrow">TOKO SEMBAKO ANDA</span><h2>Semua konten toko, dalam satu tempat.</h2><p>Perbarui harga dan gambar produk, atau unggah banner promosi terbaru. Perubahan akan ditampilkan di website toko.</p><button class="button button-primary" type="button" data-view="products">Kelola produk <span>→</span></button></div>
+              <div class="welcome-art" aria-hidden="true"><span>✦</span><span>▤</span><span>◉</span><i></i></div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-card" type="button" data-view="products"><span class="quick-icon">▤</span><span><strong>Perbarui produk</strong><small>Atur nama, harga, satuan, dan foto produk.</small></span><b>→</b></button>
+              <button class="quick-card" type="button" data-view="promotion"><span class="quick-icon promo-icon">✦</span><span><strong>Ganti banner promosi</strong><small>Unggah gambar promosi yang sedang berlaku.</small></span><b>→</b></button>
+            </div>
+          </section>
+
+          <section class="admin-view" id="productsView" hidden>
+            <div class="page-heading">
+              <div><span class="eyebrow">KATALOG TOKO</span><h1>Produk</h1><p>Atur informasi produk dan gambar yang tampil di halaman toko.</p></div>
+              <button class="button button-primary" id="newProductButton" type="button"><span>＋</span> Tambah produk</button>
+            </div>
+            <div class="products-layout">
+              <section class="panel product-form-panel" aria-labelledby="productFormTitle">
+                <div class="panel-heading"><div><h2 id="productFormTitle">Tambah produk</h2><p>Lengkapi detail produk di bawah ini.</p></div><span class="panel-icon">＋</span></div>
+                <form id="productForm">
+                  <input id="productId" type="hidden">
+                  <label for="productName">Nama produk <span>*</span><input id="productName" name="name" maxlength="80" placeholder="Contoh: Beras Premium" required></label>
+                  <div class="field-row">
+                    <label for="productCategory">Kategori <span>*</span><select id="productCategory" name="category" required></select></label>
+                    <label for="productUnit">Satuan <span>*</span><input id="productUnit" name="unit" maxlength="30" placeholder="Contoh: 5 Kg" required></label>
+                  </div>
+                  <label class="new-category-field" id="newCategoryField" for="newProductCategory" hidden>Kategori baru <span>*</span><input id="newProductCategory" maxlength="40" placeholder="Contoh: Minuman"></label>
+                  <div class="field-row">
+                    <label for="productPrice">Harga (Rp) <span>*</span><input id="productPrice" name="price" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="17000" required></label>
+                    <label for="productStock">Stok <span>*</span><input id="productStock" name="stock" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="100" required></label>
+                  </div>
+                  <label class="upload-label" for="productImage">Foto produk <span>*</span><span class="optional">(wajib saat tambah, opsional saat edit)</span></label>
+                  <label class="upload-dropzone" for="productImage">
+                    <input id="productImage" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <img class="upload-preview" id="productPreview" alt="" hidden>
+                    <span class="upload-placeholder" id="productUploadPlaceholder"><b>＋</b><strong>Pilih foto produk</strong><small>JPG, PNG, WEBP atau GIF · maks. 4 MB</small></span>
+                  </label>
+                  <p class="form-message" id="productMessage" role="status" aria-live="polite"></p>
+                  <div class="form-actions"><button class="button button-outline" id="cancelProductEdit" type="button" hidden>Batal</button><button class="button button-primary" type="submit" id="saveProductButton">Simpan produk</button></div>
+                </form>
+              </section>
+              <section class="panel product-list-panel" aria-labelledby="productListTitle">
+                <div class="panel-heading"><div><h2 id="productListTitle">Daftar produk</h2><p id="productListSubtitle">Produk yang tersedia di katalog toko.</p></div><span class="list-count" id="productListCount">0 produk</span></div>
+                <div class="product-list" id="productList"></div>
+                <p class="empty-state" id="emptyProducts" hidden>Belum ada produk. Tambahkan produk pertama Anda.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="admin-view" id="promotionView" hidden>
+            <div class="page-heading">
+              <div><span class="eyebrow">KONTEN WEBSITE</span><h1>Promosi</h1><p>Perbarui banner promosi yang tampil di halaman beranda.</p></div>
+            </div>
+            <div class="promotion-layout">
+              <section class="panel promotion-form-panel" aria-labelledby="promotionFormTitle">
+                <div class="panel-heading"><div><h2 id="promotionFormTitle">Banner promosi</h2><p>Gunakan gambar yang jelas dan nyaman dilihat.</p></div><span class="panel-icon promo-icon">✦</span></div>
+                <form id="promotionForm">
+                  <label for="promotionTitle">Judul promosi <span>*</span><input id="promotionTitle" name="title" maxlength="100" placeholder="Contoh: Belanja Hemat Minggu Ini" required></label>
+                  <label for="promotionCaption">Deskripsi singkat <span class="optional">(opsional)</span><textarea id="promotionCaption" name="caption" rows="3" maxlength="180" placeholder="Ceritakan promo spesial untuk pelanggan."></textarea></label>
+                  <label class="upload-label" for="promotionImage">Gambar banner <span class="optional">(opsional jika tidak diganti)</span></label>
+                  <label class="upload-dropzone promotion-dropzone" for="promotionImage">
+                    <input id="promotionImage" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <img class="upload-preview" id="promotionPreview" alt="" hidden>
+                    <span class="upload-placeholder" id="promotionUploadPlaceholder"><b>＋</b><strong>Pilih gambar promosi</strong><small>JPG, PNG, WEBP atau GIF · maks. 4 MB</small></span>
+                  </label>
+                  <p class="form-message" id="promotionMessage" role="status" aria-live="polite"></p>
+                  <button class="button button-primary" type="submit" id="savePromotionButton">Simpan promosi</button>
+                </form>
+              </section>
+              <section class="panel promotion-preview-panel" aria-labelledby="promotionPreviewTitle">
+                <div class="panel-heading"><div><h2 id="promotionPreviewTitle">Pratinjau banner</h2><p>Tampilan promosi saat ini di halaman beranda.</p></div></div>
+                <div class="promotion-preview">
+                  <img id="currentPromotionImage" src="assets/promo.jpg" alt="Banner promosi saat ini">
+                  <div class="promotion-preview-copy"><span class="eyebrow">PROMO TERBARU</span><h3 id="currentPromotionTitle">Promo spesial</h3><p id="currentPromotionCaption">Banner promosi toko Anda akan tampil di sini.</p></div>
+                </div>
+                <p class="preview-note"><span>ⓘ</span> Perubahan promosi akan langsung terlihat di website toko setelah disimpan.</p>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </section>
+  </main>
+  <script src="js/admin-content.js" defer></script>
+</body>
+</html>

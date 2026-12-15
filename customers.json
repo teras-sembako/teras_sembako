@@ -1,0 +1,101 @@
+[
+  {
+    "id": "41dc3249-96ab-45f9-885a-8a09aba527e4",
+    "fullName": "Rizal Fahmi",
+    "username": "rizalfahmi",
+    "email": "rizalfahmi060@gmail.com",
+    "phone": "082116665991",
+    "password": "35a3bddce97b63ec4de2311fb9cb6faf:65c2c987825b362352c90ff5542b128b9868cd90cebf02d83546cd3ce474fa7761292893cc6d53db017e56f15a4e1fe2deb2550aeec343f13fd6e6fcd9210788",
+    "createdAt": "2026-12-04T07:31:01.794Z"
+  },
+  {
+    "id": "430b5ab7-435d-4345-9c55-a37e80480273",
+    "fullName": "indra birowo",
+    "username": "indrabirowo",
+    "email": "indrawowo17@gmail.com",
+    "phone": "082116664557",
+    "password": "f3b6e78c7e4143db95a0c9768ea0e510:096a1e2f0b428030db5edd5804630a2a4dd934c49c9a4a6a14b72914ff7aadd4fc48b902a168bfb9ac78c6a6a9cdc7e87d7c88c3f63172204d8ae97d84c0a990",
+    "createdAt": "2026-12-07T05:30:06.403Z"
+  },
+  {
+    "id": "3e4828a2-93d8-45a0-ae87-51e4540a21d7",
+    "fullName": "anton",
+    "username": "anton",
+    "email": "abox12@gmail.com",
+    "phone": "082114445667",
+    "password": "3cd1b4e617020bcf4bd20a213c141734:33e6fd29d0eecba85756ba2f01e80a0565ffb6eaa62efadcb13b2443048185e91a4a5dddf62412c0a32275d8bd62e16bb1b7ba4e54000ca48c155976501a3fa6",
+    "createdAt": "2026-12-07T06:53:33.323Z"
+  },
+  {
+    "id": "b7e0acaa-4541-41a1-a06c-e762409a974f",
+    "fullName": "anton abox",
+    "username": "antonabox",
+    "email": "aabox12@gmail.com",
+    "phone": "082114445678",
+    "password": "201389acd0fe0b33864424199903ef63:5ea68220ccde7e258d2d5c056b249a1fc98ddada7def8a66d04f1a55953ac354f5af74c513c5e23769d6654fa889ed92cb014bffda8a40d805d013e2100ed1a5",
+    "createdAt": "2026-12-07T07:40:49.697Z"
+  },
+  {
+    "id": "55af2eec-0249-420a-8100-f790c8f79471",
+    "fullName": "rizal fahmi",
+    "username": "rizalfahmi4559",
+    "email": "rizalfah69@gmail.com",
+    "phone": "082240864140",
+    "password": "22f76243997c204c1650f48285f774e6:d217e9147eca16bd8ff92aaac0c2a5e77d2b3fab51d045a4974c0bf5963fb8e6124a31b4dd7af2b00123001ad0ca5d890e4d51d3a22ba8d1e6097bf39f0cce31",
+    "createdAt": "2026-12-08T03:14:33.344Z"
+  },
+  {
+    "id": "6a52a47d-49f1-4ce2-a957-98cecc8a903e",
+    "fullName": "indah",
+    "username": "indah",
+    "email": "indah69@gmail.com",
+    "phone": "082116664554",
+    "password": "562acaeb6f6d2ea25fcc44d8d29491a2:d5e4538032186cffeb0eac1f7e90d5f87fa1f3f94261f035769b3224974d5f881a31f6a4575d2d299c0b91c0340f409d64649af1e145b7039682dfcca92d503a",
+    "createdAt": "2026-12-08T07:42:24.016Z"
+  },
+  {
+    "id": "10bfc773-dbe6-49dc-895d-110d1fdbbdd0",
+    "fullName": "rizal fahmi",
+    "username": "rizalfahmi9892",
+    "email": "fahmi89@gmail.com",
+    "phone": "082116661221",
+    "password": "5b311fdd534c1afbcdc3f8f87a94d8ea:46e1ecc74d5e299e649d098552342bb9dcdea60c14a77fb6dd1a8d0de2ae01e0ddd5bfb986bf34b0d4cdf00d73885d4a232319563858bd7a99d7aeebfa443ae8",
+    "createdAt": "2026-12-08T07:44:03.198Z"
+  },
+  {
+    "id": "df99b517-1d27-440a-94a5-1b8ed31e8424",
+    "fullName": "anti",
+    "username": "anti",
+    "email": "anti78@gmail.com",
+    "phone": "082115554778",
+    "password": "41878c767fda2eb1db923ec2811ca609:623e3b8a4878403607d4edb5003d4241b82744cdbf721e644a51177470a1e483c6aca45cf1bd5bef0657b3ddd1b6ba2c89a3c2fcf1081014105612298d3d793e",
+    "createdAt": "2026-12-08T09:51:29.246Z"
+  },
+  {
+    "id": "025d29f2-f197-40a0-8494-17b539f1be39",
+    "fullName": "nonong",
+    "username": "nonong",
+    "email": "sri88@hmail.com",
+    "phone": "082116664551",
+    "password": "396ed2064850fbcedec9bf6463f868c8:ed5f8bc77eb769ff022ad7b15a7399554b8a43c634a9ab13ce5e82c0a0d140f2c0c8c7bc7cd71f6a6c9ca1d73a41a4fe7254463ca39ca2aa17935c502d9610c9",
+    "createdAt": "2026-12-09T03:39:05.171Z"
+  },
+  {
+    "id": "0cac8ee4-5e37-4333-8303-ee524d281d3c",
+    "fullName": "rizal fahmi",
+    "username": "rizalfahmi2619",
+    "email": "rizalfahmi0602@gmail.com",
+    "phone": "0821155554778",
+    "password": "275fdbbb2c840c46ef56e07b39423e35:75b393730abf2175b4f22eea0f6db15729842a1b4b4dc3ad4efd1bd73d956cdaac668c6822e8efe8a6dc667ea7311e6055c0738387707f61e9b8e45ce6017847",
+    "createdAt": "2026-12-10T03:29:55.373Z"
+  },
+  {
+    "id": "77350fc2-b912-45db-9387-63b08acac9c8",
+    "fullName": "endang",
+    "username": "endang",
+    "email": "endang12@gmail.com",
+    "phone": "082114445778",
+    "password": "ee57b7172250959cfb794d0ccda8376c:7bbc910af946d1e6e80ceb622edf10615cfa39d272726c3604241537a25119607496c9254e45b9d852e5e86987422db442ec49bebea003611dbeab63b6a19deb",
+    "createdAt": "2026-12-10T04:15:37.604Z"
+  }
+]
